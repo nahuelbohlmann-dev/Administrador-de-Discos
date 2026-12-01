@@ -41,13 +41,13 @@
             this.dgvDiscos.Name = "dgvDiscos";
             this.dgvDiscos.RowHeadersWidth = 51;
             this.dgvDiscos.RowTemplate.Height = 24;
-            this.dgvDiscos.Size = new System.Drawing.Size(484, 326);
+            this.dgvDiscos.Size = new System.Drawing.Size(779, 326);
             this.dgvDiscos.TabIndex = 0;
             this.dgvDiscos.SelectionChanged += new System.EventHandler(this.dgvDiscos_SelectionChanged);
             // 
             // pbDisco
             // 
-            this.pbDisco.Location = new System.Drawing.Point(532, 48);
+            this.pbDisco.Location = new System.Drawing.Point(809, 48);
             this.pbDisco.Name = "pbDisco";
             this.pbDisco.Size = new System.Drawing.Size(293, 251);
             this.pbDisco.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -58,7 +58,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(847, 450);
+            this.ClientSize = new System.Drawing.Size(1114, 450);
             this.Controls.Add(this.pbDisco);
             this.Controls.Add(this.dgvDiscos);
             this.Name = "FrmDiscos";

@@ -26,7 +26,7 @@ namespace Administrador_de_Discos
                 //conexion a la DB local
                 conexion.ConnectionString = "server=.\\SQLEXPRESS; database=DISCOS_DB; integrated security=true";
                 comando.CommandType = System.Data.CommandType.Text;
-                comando.CommandText = "Select Titulo, FechaLanzamiento, CantidadCanciones, UrlImagenTapa From DISCOS";
+                comando.CommandText = "Select Titulo, CantidadCanciones as 'Cantidad Canciones', E.Descripcion Genero, TP.Descripcion Formato, FechaLanzamiento 'Fecha Lanzamiento', UrlImagenTapa From DISCOS D, ESTILOS E, TIPOSEDICION TP Where D.IdEstilo = E.Id AND D.IdTipoEdicion = TP.Id";
                 comando.Connection = conexion;
 
                 //se abre la conexion
@@ -40,8 +40,10 @@ namespace Administrador_de_Discos
                     //variable auxiliar que almacena el registro actual
                     Disco aux = new Disco();
                     aux.Titulo = (string)lector["Titulo"];
-                    aux.FechaLanzamiento = (DateTime)lector["FechaLanzamiento"];
-                    aux.CantidadCanciones = (int)lector["CantidadCanciones"];
+                    aux.CantidadCanciones = (int)lector["Cantidad Canciones"];
+                    aux.Genero = (string)lector["Genero"];
+                    aux.Formato = (string)lector["Formato"];
+                    aux.FechaLanzamiento = (DateTime)lector["Fecha Lanzamiento"];
                     aux.UrlImagen = (string)lector["UrlImagenTapa"];
 
                     //se lo añade en la lista

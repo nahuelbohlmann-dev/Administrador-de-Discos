@@ -23,6 +23,8 @@ namespace Administrador_de_Discos
             DiscoBusiness business = new DiscoBusiness();
             listaDisco = business.Listar();
             dgvDiscos.DataSource = listaDisco;
+            //es innecesario ver la url de la imagen, entonces se quita su visibilidad
+            dgvDiscos.Columns["UrlImagen"].Visible = false;
             CargarImagen(listaDisco[0].UrlImagen);
         }
 
@@ -43,5 +45,6 @@ namespace Administrador_de_Discos
                 pbDisco.Load("https://img.icons8.com/color/1200/image.jpg");
             }
         }
+
     }
 }
