@@ -10,11 +10,17 @@ using System.Windows.Forms;
 
 namespace Administrador_de_Discos
 {
-    public partial class Form1 : Form
+    public partial class FrmDiscos : Form
     {
-        public Form1()
+        public FrmDiscos()
         {
             InitializeComponent();
+        }
+
+        private void FrmDiscos_Load(object sender, EventArgs e)
+        {
+            DiscoBusiness business = new DiscoBusiness();
+            dgvDiscos.DataSource = business.Listar();
         }
     }
 }
