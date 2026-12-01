@@ -29,29 +29,44 @@
         private void InitializeComponent()
         {
             this.dgvDiscos = new System.Windows.Forms.DataGridView();
+            this.pbDisco = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDiscos)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbDisco)).BeginInit();
             this.SuspendLayout();
             // 
             // dgvDiscos
             // 
             this.dgvDiscos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvDiscos.Location = new System.Drawing.Point(153, 58);
+            this.dgvDiscos.Location = new System.Drawing.Point(24, 48);
             this.dgvDiscos.Name = "dgvDiscos";
             this.dgvDiscos.RowHeadersWidth = 51;
             this.dgvDiscos.RowTemplate.Height = 24;
-            this.dgvDiscos.Size = new System.Drawing.Size(510, 326);
+            this.dgvDiscos.Size = new System.Drawing.Size(484, 326);
             this.dgvDiscos.TabIndex = 0;
+            this.dgvDiscos.SelectionChanged += new System.EventHandler(this.dgvDiscos_SelectionChanged);
+            // 
+            // pbDisco
+            // 
+            this.pbDisco.Location = new System.Drawing.Point(532, 48);
+            this.pbDisco.Name = "pbDisco";
+            this.pbDisco.Size = new System.Drawing.Size(293, 251);
+            this.pbDisco.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pbDisco.TabIndex = 1;
+            this.pbDisco.TabStop = false;
             // 
             // FrmDiscos
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(847, 450);
+            this.Controls.Add(this.pbDisco);
             this.Controls.Add(this.dgvDiscos);
             this.Name = "FrmDiscos";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "DISCOS";
             this.Load += new System.EventHandler(this.FrmDiscos_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvDiscos)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbDisco)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -59,6 +74,7 @@
         #endregion
 
         private System.Windows.Forms.DataGridView dgvDiscos;
+        private System.Windows.Forms.PictureBox pbDisco;
     }
 }
 

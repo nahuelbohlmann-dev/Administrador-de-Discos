@@ -11,5 +11,6 @@ namespace Administrador_de_Discos
         public string Titulo { get; set; }
         public DateTime FechaLanzamiento { get; set; }
         public int CantidadCanciones { get; set; }
+        public string UrlImagen { get; set; }
     }
 }
