@@ -14,54 +14,40 @@ namespace Business
         public List<Disco> Listar()
         {
             List<Disco> lista = new List<Disco>();
-            //permite la conexion con la DB
-            SqlConnection conexion = new SqlConnection();
-            //permite enviar comandos a la DB
-            SqlCommand comando = new SqlCommand();
-            //permite leer la DB
-            SqlDataReader lector;
+            AccesoDatos datos = new AccesoDatos();
 
             try
             {
-                //conexion a la DB local
-                conexion.ConnectionString = "server=.\\SQLEXPRESS; database=DISCOS_DB; integrated security=true";
-                comando.CommandType = System.Data.CommandType.Text;
-                comando.CommandText = "Select Titulo, CantidadCanciones as 'Cantidad Canciones', E.Descripcion Genero, TP.Descripcion Formato, FechaLanzamiento 'Fecha Lanzamiento', UrlImagenTapa From DISCOS D, ESTILOS E, TIPOSEDICION TP Where D.IdEstilo = E.Id AND D.IdTipoEdicion = TP.Id";
-                comando.Connection = conexion;
+                datos.ConsultaDB("Select Titulo, CantidadCanciones as 'Cantidad Canciones', E.Descripcion Genero, TP.Descripcion Formato, FechaLanzamiento 'Fecha Lanzamiento', UrlImagenTapa From DISCOS D, ESTILOS E, TIPOSEDICION TP Where D.IdEstilo = E.Id AND D.IdTipoEdicion = TP.Id");
+                datos.LecturaDB();
 
-                //se abre la conexion
-                conexion.Open();
-                //para que se produzca la lectura
-                lector = comando.ExecuteReader();
-
-                //se lee cada registro
-                while (lector.Read())
+                while (datos.Lector.Read())
                 {
                     //variable auxiliar que almacena el registro actual
                     Disco aux = new Disco();
-                    aux.Titulo = (string)lector["Titulo"];
-                    aux.CantidadCanciones = (int)lector["Cantidad Canciones"];
-                    aux.Genero = (string)lector["Genero"];
-                    aux.Formato = (string)lector["Formato"];
-                    aux.FechaLanzamiento = (DateTime)lector["Fecha Lanzamiento"];
-                    aux.UrlImagen = (string)lector["UrlImagenTapa"];
+                    aux.Titulo = (string)datos.Lector["Titulo"];
+                    aux.CantidadCanciones = (int)datos.Lector["Cantidad Canciones"];
+                    aux.Genero = (string)datos.Lector["Genero"];
+                    aux.Formato = (string)datos.Lector["Formato"];
+                    aux.FechaLanzamiento = (DateTime)datos.Lector["Fecha Lanzamiento"];
+                    aux.UrlImagen = (string)datos.Lector["UrlImagenTapa"];
 
                     //se lo añade en la lista
                     lista.Add(aux);
                 }
 
-                //se cierra conexion
-                conexion.Close();
-                //si todo funciona bien se devuelve la lista
                 return lista;
-
             }
             catch (Exception ex)
             {
+
                 throw ex;
             }
-
-
+            finally
+            {
+                datos.CerrarConexion();
+            }
+           
         }
     }
 }
