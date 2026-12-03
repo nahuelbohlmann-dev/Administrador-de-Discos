@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Administrador_de_Discos
+namespace Dominio
 {
-    internal class Disco
+    public class Disco
     {
         public string Titulo { get; set; }
         public int CantidadCanciones { get; set; }

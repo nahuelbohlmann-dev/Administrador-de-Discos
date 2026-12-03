@@ -1,3 +1,5 @@
 <Solution>
-  <Project Path="../../../../../../OneDrive/Desktop/Projectos/Administrador-de-Discos/Administrador de Discos/Administrador de Discos/Administrador de Discos.csproj" Id="4df954a3-2836-4eba-8794-e6f17eb7eacb" />
+  <Project Path="Administrador de Discos/Administrador de Discos.csproj" Id="4df954a3-2836-4eba-8794-e6f17eb7eacb" />
+  <Project Path="Business/Business.csproj" Id="9910baba-ccf7-4044-9377-499b55536622" />
+  <Project Path="Dominio/Dominio.csproj" Id="943c97ef-78fc-4f99-8ace-feb6567a00f3" />
 </Solution>

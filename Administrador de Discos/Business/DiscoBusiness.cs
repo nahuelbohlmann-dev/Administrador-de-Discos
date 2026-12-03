@@ -4,11 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Data.SqlClient;
-using System.Windows.Forms;
+using Dominio;
 
-namespace Administrador_de_Discos
+namespace Business
 {
-    internal class DiscoBusiness
+    public class DiscoBusiness
     {
         //metodo para obtener discos
         public List<Disco> Listar()
@@ -58,7 +58,6 @@ namespace Administrador_de_Discos
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
                 throw ex;
             }
 

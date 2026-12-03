@@ -18,5 +18,6 @@ namespace Administrador_de_Discos
             Application.SetCompatibleTextRenderingDefault(false);
             Application.Run(new FrmDiscos());
         }
+
     }
 }
