@@ -32,8 +32,8 @@ namespace Administrador_de_Discos
             try
             {
                 disco.Titulo = txtTitulo.Text;
-                //disco.Genero = txtGenero.Text;
-                //disco.Formato = txtFormato.Text;
+                disco.Genero = (Estilo)cbxGenero.SelectedItem;
+                disco.Formato = (TipoEdicion)cbxFormato.SelectedItem;
                 disco.FechaLanzamiento = dtpFechaLanzamiento.Value;
 
                 //se agrega disco
@@ -48,5 +48,21 @@ namespace Administrador_de_Discos
             }
         }
 
+        private void frmAltaDisco_Load(object sender, EventArgs e)
+        {
+            EstiloBusiness estilobusiness = new EstiloBusiness();
+            TipoedicionBusiness tipoedicionbusiness = new TipoedicionBusiness();
+
+            try
+            {
+                cbxGenero.DataSource = estilobusiness.Listar();
+                cbxFormato.DataSource = tipoedicionbusiness.Listar();
+            }
+            catch (Exception ex)
+            {
+
+                throw ex;
+            }
+        }
     }
 }
