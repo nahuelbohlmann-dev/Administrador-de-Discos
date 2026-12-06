@@ -9,7 +9,6 @@ namespace Dominio
     public class Disco
     {
         public string Titulo { get; set; }
-        public int CantidadCanciones { get; set; }
         public string Genero { get; set; }
         public string Formato { get; set; }
         public DateTime FechaLanzamiento { get; set; }

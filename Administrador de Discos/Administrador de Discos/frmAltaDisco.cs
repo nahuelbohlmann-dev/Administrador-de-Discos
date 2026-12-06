@@ -1,0 +1,52 @@
+﻿using Dominio;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using Business;
+
+namespace Administrador_de_Discos
+{
+    public partial class frmAltaDisco : Form
+    {
+        public frmAltaDisco()
+        {
+            InitializeComponent();
+        }
+
+        private void btnCancelar_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btnAceptar_Click(object sender, EventArgs e)
+        {
+            Disco disco = new Disco();
+            DiscoBusiness business = new DiscoBusiness();
+
+            try
+            {
+                disco.Titulo = txtTitulo.Text;
+                //disco.Genero = txtGenero.Text;
+                //disco.Formato = txtFormato.Text;
+                disco.FechaLanzamiento = dtpFechaLanzamiento.Value;
+
+                //se agrega disco
+                business.Agregar_Disco(disco);
+                MessageBox.Show("Agregado exitosamente");
+                this.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+        
+            }
+        }
+
+    }
+}

@@ -51,6 +51,23 @@ namespace Business
             }
         }
 
+        //ExecuteNonQuery, ejecutar accion no consulta contra la DB
+
+        public void AccionDB()
+        {
+            comando.Connection = conexion;
+            try
+            {
+                conexion.Open();
+                comando.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+
+                throw ex;
+            }
+        }
+
         public void CerrarConexion()
         {
             if (lector != null)

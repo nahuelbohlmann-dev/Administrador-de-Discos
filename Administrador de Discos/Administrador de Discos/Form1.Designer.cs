@@ -30,6 +30,7 @@
         {
             this.dgvDiscos = new System.Windows.Forms.DataGridView();
             this.pbDisco = new System.Windows.Forms.PictureBox();
+            this.btnAltaDisco = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDiscos)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbDisco)).BeginInit();
             this.SuspendLayout();
@@ -54,11 +55,22 @@
             this.pbDisco.TabIndex = 1;
             this.pbDisco.TabStop = false;
             // 
+            // btnAltaDisco
+            // 
+            this.btnAltaDisco.Location = new System.Drawing.Point(24, 390);
+            this.btnAltaDisco.Name = "btnAltaDisco";
+            this.btnAltaDisco.Size = new System.Drawing.Size(97, 36);
+            this.btnAltaDisco.TabIndex = 2;
+            this.btnAltaDisco.Text = "Agregar";
+            this.btnAltaDisco.UseVisualStyleBackColor = true;
+            this.btnAltaDisco.Click += new System.EventHandler(this.btnAltaDisco_Click);
+            // 
             // FrmDiscos
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1114, 450);
+            this.Controls.Add(this.btnAltaDisco);
             this.Controls.Add(this.pbDisco);
             this.Controls.Add(this.dgvDiscos);
             this.Name = "FrmDiscos";
@@ -75,6 +87,7 @@
 
         private System.Windows.Forms.DataGridView dgvDiscos;
         private System.Windows.Forms.PictureBox pbDisco;
+        private System.Windows.Forms.Button btnAltaDisco;
     }
 }
 

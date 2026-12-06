@@ -48,5 +48,10 @@ namespace Administrador_de_Discos
             }
         }
 
+        private void btnAltaDisco_Click(object sender, EventArgs e)
+        {
+            frmAltaDisco nuevo_disco = new frmAltaDisco();
+            nuevo_disco.ShowDialog();
+        }
     }
 }
