@@ -18,7 +18,7 @@ namespace Business
 
             try
             {
-                datos.ConsultaDB("Select Titulo, E.Descripcion Genero, TP.Descripcion Formato, FechaLanzamiento 'Fecha Lanzamiento', UrlImagenTapa From DISCOS D, ESTILOS E, TIPOSEDICION TP Where D.IdEstilo = E.Id AND D.IdTipoEdicion = TP.Id\r\n");
+                datos.ConsultaDB("Select Titulo, E.Descripcion Genero, TP.Descripcion Formato, FechaLanzamiento 'Fecha Lanzamiento', UrlImagenTapa From DISCOS D, ESTILOS E, TIPOSEDICION TP Where D.IdEstilo = E.Id AND D.IdTipoEdicion = TP.Id");
                 datos.LecturaDB();
 
                 while (datos.Lector.Read())
@@ -26,8 +26,10 @@ namespace Business
                     //variable auxiliar que almacena el registro actual
                     Disco aux = new Disco();
                     aux.Titulo = (string)datos.Lector["Titulo"];
-                    aux.Genero = (string)datos.Lector["Genero"];
-                    aux.Formato = (string)datos.Lector["Formato"];
+                    aux.Genero = new Estilo();
+                    aux.Genero.Descripcion = (string)datos.Lector["Genero"];
+                    aux.Formato = new TipoEdicion();
+                    aux.Formato.Descripcion = (string)datos.Lector["Formato"];
                     aux.FechaLanzamiento = (DateTime)datos.Lector["Fecha Lanzamiento"];
                     aux.UrlImagen = (string)datos.Lector["UrlImagenTapa"];
 
@@ -54,7 +56,7 @@ namespace Business
             AccesoDatos datos = new AccesoDatos();
             try
             {
-                datos.ConsultaDB("Insert Into DISCOS(Titulo, FechaLanzamiento) values('" + nuevo_disco.Titulo + "','" + nuevo_disco.FechaLanzamiento + "')");
+                datos.ConsultaDB("Insert Into DISCOS(Titulo, FechaLanzamiento, IdEstilo, IdTipoEdicion) values('" + nuevo_disco.Titulo + "','" + nuevo_disco.FechaLanzamiento + "','" + nuevo_disco.Genero.Id + "','" + nuevo_disco.Formato.Id + "')");
                 datos.AccionDB();
             }
             catch (Exception ex)

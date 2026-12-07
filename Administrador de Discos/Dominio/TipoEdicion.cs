@@ -10,5 +10,11 @@ namespace Dominio
     {
         public int Id { get; set; }
         public string Descripcion { get; set; }
+
+        //para que no devuelva "Dominio.TipoEdicion", sino que devuelva la descripcion que contiene
+        public override string ToString()
+        {
+            return Descripcion;
+        }
     }
 }
