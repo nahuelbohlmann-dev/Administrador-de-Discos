@@ -22,6 +22,18 @@ namespace Administrador_de_Discos
 
         private void FrmDiscos_Load(object sender, EventArgs e)
         {
+            Cargar();   
+        }
+
+        private void dgvDiscos_SelectionChanged(object sender, EventArgs e)
+        {
+            Disco seleccionado = (Disco)dgvDiscos.CurrentRow.DataBoundItem;
+            CargarImagen(seleccionado.UrlImagen);
+        }
+
+        //Actualiza la vista del DataGridView
+        private void Cargar()
+        {
             DiscoBusiness business = new DiscoBusiness();
             //excepcion para evitar que se rompa si UrlImagen es NULL
             try
@@ -37,13 +49,6 @@ namespace Administrador_de_Discos
 
                 throw ex;
             }
-            
-        }
-
-        private void dgvDiscos_SelectionChanged(object sender, EventArgs e)
-        {
-            Disco seleccionado = (Disco)dgvDiscos.CurrentRow.DataBoundItem;
-            CargarImagen(seleccionado.UrlImagen);
         }
 
         private void CargarImagen(string imagen)
@@ -62,6 +67,7 @@ namespace Administrador_de_Discos
         {
             frmAltaDisco nuevo_disco = new frmAltaDisco();
             nuevo_disco.ShowDialog();
+            Cargar();
         }
     }
 }
