@@ -23,11 +23,21 @@ namespace Administrador_de_Discos
         private void FrmDiscos_Load(object sender, EventArgs e)
         {
             DiscoBusiness business = new DiscoBusiness();
-            listaDisco = business.Listar();
-            dgvDiscos.DataSource = listaDisco;
-            //es innecesario ver la url de la imagen, entonces se quita su visibilidad
-            dgvDiscos.Columns["UrlImagen"].Visible = false;
-            CargarImagen(listaDisco[0].UrlImagen);
+            //excepcion para evitar que se rompa si UrlImagen es NULL
+            try
+            {
+                listaDisco = business.Listar();
+                dgvDiscos.DataSource = listaDisco;
+                //es innecesario ver la url de la imagen, entonces se quita su visibilidad
+                dgvDiscos.Columns["UrlImagen"].Visible = false;
+                CargarImagen(listaDisco[0].UrlImagen);
+            }
+            catch (Exception ex)
+            {
+
+                throw ex;
+            }
+            
         }
 
         private void dgvDiscos_SelectionChanged(object sender, EventArgs e)

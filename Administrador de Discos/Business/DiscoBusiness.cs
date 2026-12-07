@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Data.SqlClient;
 using Dominio;
+using System.Net;
 
 namespace Business
 {
@@ -31,7 +32,11 @@ namespace Business
                     aux.Formato = new TipoEdicion();
                     aux.Formato.Descripcion = (string)datos.Lector["Formato"];
                     aux.FechaLanzamiento = (DateTime)datos.Lector["Fecha Lanzamiento"];
-                    aux.UrlImagen = (string)datos.Lector["UrlImagenTapa"];
+
+                    //se verifica si UrlImagen no es NULL. Si no es NULL se lee, si no se lee
+                    //como no se lee, queda un string vacio y se muestra la imagen por default
+                    if (!(datos.Lector["UrlImagenTapa"] is DBNull))
+                        aux.UrlImagen = (string)datos.Lector["UrlImagenTapa"];
 
                     //se lo añade en la lista
                     lista.Add(aux);
