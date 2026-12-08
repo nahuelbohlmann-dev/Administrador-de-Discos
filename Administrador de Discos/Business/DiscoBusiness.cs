@@ -61,7 +61,7 @@ namespace Business
             AccesoDatos datos = new AccesoDatos();
             try
             {
-                datos.ConsultaDB("Insert Into DISCOS(Titulo, FechaLanzamiento, IdEstilo, IdTipoEdicion) values('" + nuevo_disco.Titulo + "','" + nuevo_disco.FechaLanzamiento + "','" + nuevo_disco.Genero.Id + "','" + nuevo_disco.Formato.Id + "')");
+                datos.ConsultaDB("Insert Into DISCOS(Titulo, FechaLanzamiento, UrlImagenTapa, IdEstilo, IdTipoEdicion) values('" + nuevo_disco.Titulo + "','" + nuevo_disco.FechaLanzamiento + "','" + nuevo_disco.UrlImagen + "','" + nuevo_disco.Genero.Id + "','" + nuevo_disco.Formato.Id + "')");
                 datos.AccionDB();
             }
             catch (Exception ex)

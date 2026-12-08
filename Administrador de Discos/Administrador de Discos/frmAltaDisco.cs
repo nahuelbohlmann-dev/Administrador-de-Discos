@@ -34,6 +34,7 @@ namespace Administrador_de_Discos
                 disco.Titulo = txtTitulo.Text;
                 disco.Genero = (Estilo)cbxGenero.SelectedItem;
                 disco.Formato = (TipoEdicion)cbxFormato.SelectedItem;
+                disco.UrlImagen = txtUrlImagen.Text;
                 disco.FechaLanzamiento = dtpFechaLanzamiento.Value;
 
                 //se agrega disco
@@ -62,6 +63,23 @@ namespace Administrador_de_Discos
             {
 
                 throw ex;
+            }
+        }
+
+        private void txtUrlImagen_Leave(object sender, EventArgs e)
+        {
+            CargarImagen(txtUrlImagen.Text);
+        }
+
+        private void CargarImagen(string imagen)
+        {
+            try
+            {
+                pbxDisco.Load(imagen);
+            }
+            catch (Exception)
+            {
+                pbxDisco.Load("https://img.icons8.com/color/1200/image.jpg");
             }
         }
     }

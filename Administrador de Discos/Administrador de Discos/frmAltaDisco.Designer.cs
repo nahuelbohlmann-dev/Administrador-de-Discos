@@ -38,6 +38,10 @@
             this.cbxGenero = new System.Windows.Forms.ComboBox();
             this.lblFormato = new System.Windows.Forms.Label();
             this.cbxFormato = new System.Windows.Forms.ComboBox();
+            this.lblUrlImagen = new System.Windows.Forms.Label();
+            this.txtUrlImagen = new System.Windows.Forms.TextBox();
+            this.pbxDisco = new System.Windows.Forms.PictureBox();
+            ((System.ComponentModel.ISupportInitialize)(this.pbxDisco)).BeginInit();
             this.SuspendLayout();
             // 
             // lblTitulo
@@ -54,12 +58,12 @@
             this.txtTitulo.Location = new System.Drawing.Point(143, 58);
             this.txtTitulo.Name = "txtTitulo";
             this.txtTitulo.Size = new System.Drawing.Size(182, 22);
-            this.txtTitulo.TabIndex = 3;
+            this.txtTitulo.TabIndex = 0;
             // 
             // lblFechaLanzamiento
             // 
             this.lblFechaLanzamiento.AutoSize = true;
-            this.lblFechaLanzamiento.Location = new System.Drawing.Point(32, 207);
+            this.lblFechaLanzamiento.Location = new System.Drawing.Point(32, 266);
             this.lblFechaLanzamiento.Name = "lblFechaLanzamiento";
             this.lblFechaLanzamiento.Size = new System.Drawing.Size(83, 32);
             this.lblFechaLanzamiento.TabIndex = 4;
@@ -67,7 +71,7 @@
             // 
             // btnAceptar
             // 
-            this.btnAceptar.Location = new System.Drawing.Point(40, 269);
+            this.btnAceptar.Location = new System.Drawing.Point(35, 348);
             this.btnAceptar.Name = "btnAceptar";
             this.btnAceptar.Size = new System.Drawing.Size(75, 23);
             this.btnAceptar.TabIndex = 5;
@@ -77,7 +81,7 @@
             // 
             // btnCancelar
             // 
-            this.btnCancelar.Location = new System.Drawing.Point(221, 269);
+            this.btnCancelar.Location = new System.Drawing.Point(218, 348);
             this.btnCancelar.Name = "btnCancelar";
             this.btnCancelar.Size = new System.Drawing.Size(82, 23);
             this.btnCancelar.TabIndex = 6;
@@ -87,10 +91,10 @@
             // 
             // dtpFechaLanzamiento
             // 
-            this.dtpFechaLanzamiento.Location = new System.Drawing.Point(121, 217);
+            this.dtpFechaLanzamiento.Location = new System.Drawing.Point(121, 276);
             this.dtpFechaLanzamiento.Name = "dtpFechaLanzamiento";
             this.dtpFechaLanzamiento.Size = new System.Drawing.Size(225, 22);
-            this.dtpFechaLanzamiento.TabIndex = 9;
+            this.dtpFechaLanzamiento.TabIndex = 4;
             // 
             // lblGenero
             // 
@@ -108,7 +112,7 @@
             this.cbxGenero.Location = new System.Drawing.Point(143, 106);
             this.cbxGenero.Name = "cbxGenero";
             this.cbxGenero.Size = new System.Drawing.Size(182, 24);
-            this.cbxGenero.TabIndex = 11;
+            this.cbxGenero.TabIndex = 1;
             // 
             // lblFormato
             // 
@@ -126,13 +130,42 @@
             this.cbxFormato.Location = new System.Drawing.Point(143, 161);
             this.cbxFormato.Name = "cbxFormato";
             this.cbxFormato.Size = new System.Drawing.Size(182, 24);
-            this.cbxFormato.TabIndex = 13;
+            this.cbxFormato.TabIndex = 2;
+            // 
+            // lblUrlImagen
+            // 
+            this.lblUrlImagen.AutoSize = true;
+            this.lblUrlImagen.Location = new System.Drawing.Point(63, 221);
+            this.lblUrlImagen.Name = "lblUrlImagen";
+            this.lblUrlImagen.Size = new System.Drawing.Size(72, 16);
+            this.lblUrlImagen.TabIndex = 14;
+            this.lblUrlImagen.Text = "Url Imagen";
+            // 
+            // txtUrlImagen
+            // 
+            this.txtUrlImagen.Location = new System.Drawing.Point(143, 221);
+            this.txtUrlImagen.Name = "txtUrlImagen";
+            this.txtUrlImagen.Size = new System.Drawing.Size(182, 22);
+            this.txtUrlImagen.TabIndex = 3;
+            this.txtUrlImagen.Leave += new System.EventHandler(this.txtUrlImagen_Leave);
+            // 
+            // pbxDisco
+            // 
+            this.pbxDisco.Location = new System.Drawing.Point(367, 45);
+            this.pbxDisco.Name = "pbxDisco";
+            this.pbxDisco.Size = new System.Drawing.Size(260, 210);
+            this.pbxDisco.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pbxDisco.TabIndex = 16;
+            this.pbxDisco.TabStop = false;
             // 
             // frmAltaDisco
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(358, 461);
+            this.ClientSize = new System.Drawing.Size(667, 403);
+            this.Controls.Add(this.pbxDisco);
+            this.Controls.Add(this.txtUrlImagen);
+            this.Controls.Add(this.lblUrlImagen);
             this.Controls.Add(this.cbxFormato);
             this.Controls.Add(this.lblFormato);
             this.Controls.Add(this.cbxGenero);
@@ -147,6 +180,7 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Agregar Disco";
             this.Load += new System.EventHandler(this.frmAltaDisco_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.pbxDisco)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -164,5 +198,8 @@
         private System.Windows.Forms.ComboBox cbxGenero;
         private System.Windows.Forms.Label lblFormato;
         private System.Windows.Forms.ComboBox cbxFormato;
+        private System.Windows.Forms.Label lblUrlImagen;
+        private System.Windows.Forms.TextBox txtUrlImagen;
+        private System.Windows.Forms.PictureBox pbxDisco;
     }
 }

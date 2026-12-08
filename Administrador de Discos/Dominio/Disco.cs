@@ -12,6 +12,7 @@ namespace Dominio
         public string Titulo { get; set; }
         public Estilo Genero { get; set; }
         public TipoEdicion Formato { get; set; }
+        //para mostrar de esa forma en el DataGridView
         [DisplayName("Fecha Lanzamiento")]
         public DateTime FechaLanzamiento { get; set; }
         public string UrlImagen { get; set; }
