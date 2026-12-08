@@ -13,10 +13,22 @@ using Business;
 namespace Administrador_de_Discos
 {
     public partial class frmAltaDisco : Form
-    {
+    {  
+        //cuando se Agrege un disco, va estar nulo
+        //cuando se Modifique un disco, va a estar cargado con el parametro pasado
+        //En pocas palabras sirve para rellenar los campos en la form si es que se va a modificar el disco
+        private Disco disco = null;
         public frmAltaDisco()
         {
             InitializeComponent();
+        }
+
+        //sobrecarga del constructor para poder ser utilizado en la modificacion del disco
+        public frmAltaDisco(Disco disco)
+        {
+            InitializeComponent();
+            this.disco = disco;
+            this.Text = "Modificar Disco";
         }
 
         private void btnCancelar_Click(object sender, EventArgs e)
@@ -26,21 +38,39 @@ namespace Administrador_de_Discos
 
         private void btnAceptar_Click(object sender, EventArgs e)
         {
-            Disco disco = new Disco();
+            //Disco disco = new Disco();
             DiscoBusiness business = new DiscoBusiness();
 
             try
-            {
+            {   
+                //se verifica si que quiere agregar un disco o modificar un disco
+                //si esta null, significa que se agrega un disco nuevo. Si disco no esta en null, se modifica el mismo
+                if(disco == null)
+                {
+                    //se instancia al disco para que referencie a un espacio de memoria y no a null
+                    disco = new Disco();
+                }
+
                 disco.Titulo = txtTitulo.Text;
                 disco.Genero = (Estilo)cbxGenero.SelectedItem;
                 disco.Formato = (TipoEdicion)cbxFormato.SelectedItem;
                 disco.UrlImagen = txtUrlImagen.Text;
                 disco.FechaLanzamiento = dtpFechaLanzamiento.Value;
 
-                //se agrega disco
-                business.Agregar_Disco(disco);
-                MessageBox.Show("Agregado exitosamente");
-                this.Close();
+                //se verifica de nuevo a traves del id
+                if(disco.Id == 0)
+                {
+                    //se agrega disco
+                    business.Agregar_Disco(disco);
+                    MessageBox.Show("Agregado exitosamente");
+                }
+                else
+                {
+                    //se modifica disco
+                    business.Modificar_Disco(disco);
+                    this.Close();
+                }
+                
             }
             catch (Exception ex)
             {
@@ -58,6 +88,17 @@ namespace Administrador_de_Discos
             {
                 cbxGenero.DataSource = estilobusiness.Listar();
                 cbxFormato.DataSource = tipoedicionbusiness.Listar();
+
+                if(disco != null)
+                {
+                    txtTitulo.Text = disco.Titulo;
+                    cbxGenero.Text = disco.Genero.ToString();
+                    cbxFormato.Text = disco.Formato.ToString();
+                    txtUrlImagen.Text = disco.UrlImagen;
+                    dtpFechaLanzamiento.Text = disco.FechaLanzamiento.ToString();
+                    //para que al abrir el form de alta ya precargue la imagen
+                    CargarImagen(disco.UrlImagen);
+                }
             }
             catch (Exception ex)
             {

@@ -31,6 +31,7 @@
             this.dgvDiscos = new System.Windows.Forms.DataGridView();
             this.pbDisco = new System.Windows.Forms.PictureBox();
             this.btnAltaDisco = new System.Windows.Forms.Button();
+            this.btnModificar = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDiscos)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbDisco)).BeginInit();
             this.SuspendLayout();
@@ -68,11 +69,22 @@
             this.btnAltaDisco.UseVisualStyleBackColor = true;
             this.btnAltaDisco.Click += new System.EventHandler(this.btnAltaDisco_Click);
             // 
+            // btnModificar
+            // 
+            this.btnModificar.Location = new System.Drawing.Point(143, 390);
+            this.btnModificar.Name = "btnModificar";
+            this.btnModificar.Size = new System.Drawing.Size(97, 36);
+            this.btnModificar.TabIndex = 3;
+            this.btnModificar.Text = "Modificar";
+            this.btnModificar.UseVisualStyleBackColor = true;
+            this.btnModificar.Click += new System.EventHandler(this.btnModificar_Click);
+            // 
             // FrmDiscos
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1114, 450);
+            this.Controls.Add(this.btnModificar);
             this.Controls.Add(this.btnAltaDisco);
             this.Controls.Add(this.pbDisco);
             this.Controls.Add(this.dgvDiscos);
@@ -91,6 +103,7 @@
         private System.Windows.Forms.DataGridView dgvDiscos;
         private System.Windows.Forms.PictureBox pbDisco;
         private System.Windows.Forms.Button btnAltaDisco;
+        private System.Windows.Forms.Button btnModificar;
     }
 }
 

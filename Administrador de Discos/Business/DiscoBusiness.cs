@@ -9,6 +9,7 @@ using System.Net;
 
 namespace Business
 {
+    //Se podria optimizar AccesoDatos haciendolo un atributo private y nacer en el constructor, para reutilizarlo en Agregar y Modificar
     public class DiscoBusiness
     {
         //metodo para obtener discos
@@ -19,13 +20,14 @@ namespace Business
 
             try
             {
-                datos.ConsultaDB("Select Titulo, E.Descripcion Genero, TP.Descripcion Formato, FechaLanzamiento 'Fecha Lanzamiento', UrlImagenTapa From DISCOS D, ESTILOS E, TIPOSEDICION TP Where D.IdEstilo = E.Id AND D.IdTipoEdicion = TP.Id");
+                datos.ConsultaDB("Select D.Id, Titulo, E.Descripcion Genero, TP.Descripcion Formato, FechaLanzamiento 'Fecha Lanzamiento', UrlImagenTapa From DISCOS D, ESTILOS E, TIPOSEDICION TP Where D.IdEstilo = E.Id AND D.IdTipoEdicion = TP.Id");
                 datos.LecturaDB();
 
                 while (datos.Lector.Read())
                 {
                     //variable auxiliar que almacena el registro actual
                     Disco aux = new Disco();
+                    aux.Id = (int)datos.Lector["Id"];
                     aux.Titulo = (string)datos.Lector["Titulo"];
                     aux.Genero = new Estilo();
                     aux.Genero.Descripcion = (string)datos.Lector["Genero"];
@@ -63,6 +65,27 @@ namespace Business
             {
                 datos.ConsultaDB("Insert Into DISCOS(Titulo, FechaLanzamiento, UrlImagenTapa, IdEstilo, IdTipoEdicion) values('" + nuevo_disco.Titulo + "','" + nuevo_disco.FechaLanzamiento + "','" + nuevo_disco.UrlImagen + "','" + nuevo_disco.Genero.Id + "','" + nuevo_disco.Formato.Id + "')");
                 datos.AccionDB();
+            }
+            catch (Exception ex)
+            {
+
+                throw ex;
+            }
+            finally
+            {
+                datos.CerrarConexion();
+            }
+        }
+
+        public void Modificar_Disco(Disco modif_disco)
+        {
+            AccesoDatos datos = new AccesoDatos();
+
+            try
+            {
+                datos.ConsultaDB("Update DISCOS Set Titulo = '" + modif_disco.Titulo + "', FechaLanzamiento = '" + modif_disco.FechaLanzamiento + "', UrlImagenTapa = '" + modif_disco.UrlImagen + "', IdEstilo = " + modif_disco.Genero.Id + ", IdTipoEdicion = " + modif_disco.Formato.Id + " Where Id = " + modif_disco.Id + "");
+                datos.AccionDB();
+
             }
             catch (Exception ex)
             {

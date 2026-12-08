@@ -42,6 +42,7 @@ namespace Administrador_de_Discos
                 dgvDiscos.DataSource = listaDisco;
                 //es innecesario ver la url de la imagen, entonces se quita su visibilidad
                 dgvDiscos.Columns["UrlImagen"].Visible = false;
+                dgvDiscos.Columns["Id"].Visible = false;
                 CargarImagen(listaDisco[0].UrlImagen);
             }
             catch (Exception ex)
@@ -67,6 +68,18 @@ namespace Administrador_de_Discos
         {
             frmAltaDisco nuevo_disco = new frmAltaDisco();
             nuevo_disco.ShowDialog();
+            Cargar();
+        }
+
+        private void btnModificar_Click(object sender, EventArgs e)
+        {
+            //para cargar los datos del disco seleccionado
+            Disco seleccionado;
+            seleccionado = (Disco)dgvDiscos.CurrentRow.DataBoundItem;
+
+            //utilizacion de mismo formulario para modificar disco, solo que con constructor de la form sobrecargado
+            frmAltaDisco modif_disco = new frmAltaDisco(seleccionado);
+            modif_disco.ShowDialog();
             Cargar();
         }
     }

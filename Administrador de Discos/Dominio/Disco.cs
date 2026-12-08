@@ -9,6 +9,7 @@ namespace Dominio
 {
     public class Disco
     {
+        public int Id { get; set; }
         public string Titulo { get; set; }
         public Estilo Genero { get; set; }
         public TipoEdicion Formato { get; set; }
