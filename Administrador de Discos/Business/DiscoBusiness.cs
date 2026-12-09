@@ -97,5 +97,25 @@ namespace Business
                 datos.CerrarConexion();
             }
         }
+
+        public void Eliminar_Disco(int id)
+        {
+            AccesoDatos datos = new AccesoDatos();
+            try
+            {
+                datos.ConsultaDB("Delete From DISCOS Where Id = " + id + "");
+                datos.AccionDB();
+            }
+            catch (Exception ex)
+            {
+
+                throw ex;
+            }
+            finally
+            {
+                datos.CerrarConexion();
+            }
+        }
     }
+
 }

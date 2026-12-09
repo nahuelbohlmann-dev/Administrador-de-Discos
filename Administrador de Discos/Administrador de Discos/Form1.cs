@@ -82,5 +82,29 @@ namespace Administrador_de_Discos
             modif_disco.ShowDialog();
             Cargar();
         }
+
+        private void btnEliminar_Click(object sender, EventArgs e)
+        {
+            DiscoBusiness business = new DiscoBusiness();
+            Disco seleccionado;
+            try
+            {
+                //mensaje bimodal: primero responder para que se realice la accion o no
+                DialogResult respuesta = MessageBox.Show("¿Estas seguro?\n Esta accion no es reversible", "Eliminar Disco", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+
+                //si el mensaje bimodal da el Yes, entonces se continua con la eliminacion
+                if(respuesta == DialogResult.Yes)
+                {
+                    seleccionado = (Disco)dgvDiscos.CurrentRow.DataBoundItem;
+                    business.Eliminar_Disco(seleccionado.Id);
+                    Cargar();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+               
+            }
+        }
     }
 }
