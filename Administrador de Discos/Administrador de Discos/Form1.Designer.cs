@@ -34,6 +34,9 @@
             this.btnModificar = new System.Windows.Forms.Button();
             this.btnEliminar = new System.Windows.Forms.Button();
             this.btnDesactivar = new System.Windows.Forms.Button();
+            this.lblFiltroRapido = new System.Windows.Forms.Label();
+            this.txtFiltroRapido = new System.Windows.Forms.TextBox();
+            this.btnFiltroRapido = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDiscos)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbDisco)).BeginInit();
             this.SuspendLayout();
@@ -101,11 +104,40 @@
             this.btnDesactivar.UseVisualStyleBackColor = true;
             this.btnDesactivar.Click += new System.EventHandler(this.btnDesactivar_Click);
             // 
+            // lblFiltroRapido
+            // 
+            this.lblFiltroRapido.AutoSize = true;
+            this.lblFiltroRapido.Location = new System.Drawing.Point(24, 26);
+            this.lblFiltroRapido.Name = "lblFiltroRapido";
+            this.lblFiltroRapido.Size = new System.Drawing.Size(87, 16);
+            this.lblFiltroRapido.TabIndex = 6;
+            this.lblFiltroRapido.Text = "Filtro Rapido:";
+            // 
+            // txtFiltroRapido
+            // 
+            this.txtFiltroRapido.Location = new System.Drawing.Point(118, 19);
+            this.txtFiltroRapido.Name = "txtFiltroRapido";
+            this.txtFiltroRapido.Size = new System.Drawing.Size(269, 22);
+            this.txtFiltroRapido.TabIndex = 7;
+            // 
+            // btnFiltroRapido
+            // 
+            this.btnFiltroRapido.Location = new System.Drawing.Point(404, 6);
+            this.btnFiltroRapido.Name = "btnFiltroRapido";
+            this.btnFiltroRapido.Size = new System.Drawing.Size(97, 36);
+            this.btnFiltroRapido.TabIndex = 8;
+            this.btnFiltroRapido.Text = "Buscar";
+            this.btnFiltroRapido.UseVisualStyleBackColor = true;
+            this.btnFiltroRapido.Click += new System.EventHandler(this.btnFiltroRapido_Click);
+            // 
             // FrmDiscos
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1114, 450);
+            this.Controls.Add(this.btnFiltroRapido);
+            this.Controls.Add(this.txtFiltroRapido);
+            this.Controls.Add(this.lblFiltroRapido);
             this.Controls.Add(this.btnDesactivar);
             this.Controls.Add(this.btnEliminar);
             this.Controls.Add(this.btnModificar);
@@ -119,6 +151,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvDiscos)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbDisco)).EndInit();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -130,6 +163,9 @@
         private System.Windows.Forms.Button btnModificar;
         private System.Windows.Forms.Button btnEliminar;
         private System.Windows.Forms.Button btnDesactivar;
+        private System.Windows.Forms.Label lblFiltroRapido;
+        private System.Windows.Forms.TextBox txtFiltroRapido;
+        private System.Windows.Forms.Button btnFiltroRapido;
     }
 }
 

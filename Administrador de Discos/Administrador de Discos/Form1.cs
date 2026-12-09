@@ -27,8 +27,11 @@ namespace Administrador_de_Discos
 
         private void dgvDiscos_SelectionChanged(object sender, EventArgs e)
         {
-            Disco seleccionado = (Disco)dgvDiscos.CurrentRow.DataBoundItem;
-            CargarImagen(seleccionado.UrlImagen);
+            if(dgvDiscos.CurrentRow != null)
+            {
+                Disco seleccionado = (Disco)dgvDiscos.CurrentRow.DataBoundItem;
+                CargarImagen(seleccionado.UrlImagen);
+            }
         }
 
         //Actualiza la vista del DataGridView
@@ -40,9 +43,7 @@ namespace Administrador_de_Discos
             {
                 listaDisco = business.Listar();
                 dgvDiscos.DataSource = listaDisco;
-                //es innecesario ver la url de la imagen, entonces se quita su visibilidad
-                dgvDiscos.Columns["UrlImagen"].Visible = false;
-                dgvDiscos.Columns["Id"].Visible = false;
+                OcultarColumnas();
                 CargarImagen(listaDisco[0].UrlImagen);
             }
             catch (Exception ex)
@@ -50,6 +51,13 @@ namespace Administrador_de_Discos
 
                 throw ex;
             }
+        }
+
+        private void OcultarColumnas()
+        {
+            //es innecesario ver la url de la imagen, entonces se quita su visibilidad
+            dgvDiscos.Columns["UrlImagen"].Visible = false;
+            dgvDiscos.Columns["Id"].Visible = false;
         }
 
         private void CargarImagen(string imagen)
@@ -128,6 +136,29 @@ namespace Administrador_de_Discos
                 MessageBox.Show(ex.ToString());
             }
             
+        }
+
+        private void btnFiltroRapido_Click(object sender, EventArgs e)
+        {
+            List<Disco> listafiltrada;
+            string filtro = txtFiltroRapido.Text;
+
+            if(filtro != "")
+            {
+                //uso de expresion lambda. En cada vuelta guarda un objeto y despues el siguiente y asi
+                //Si el titulo almacenado (en esta vuelta) contiene al titulo que esta en la caja de texto, entonces devuelve ese objeto
+                //Es similar a un foreach, todos los que sean verdaderos se guardan en la lista
+                listafiltrada = listaDisco.FindAll(x => x.Titulo.ToLower().Contains(filtro.ToLower()));
+
+            }
+            else
+            {
+                listafiltrada = listaDisco;
+            }
+
+            dgvDiscos.DataSource = null;
+            dgvDiscos.DataSource = listafiltrada;
+            OcultarColumnas();
         }
     }
 }
