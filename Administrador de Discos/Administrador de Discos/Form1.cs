@@ -106,5 +106,28 @@ namespace Administrador_de_Discos
                
             }
         }
+
+        private void btnDesactivar_Click(object sender, EventArgs e)
+        {
+            DiscoBusiness business = new DiscoBusiness();
+            Disco seleccionado;
+            try
+            {
+                DialogResult respuesta = MessageBox.Show("¿Dar de baja el disco?\n Esta accion es reversible, solo oculta el registro", "Dar de baja disco", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+                if(respuesta == DialogResult.Yes)
+                {
+                    seleccionado = (Disco)dgvDiscos.CurrentRow.DataBoundItem;
+                    business.Desactivar_Disco(seleccionado.Id);
+                    Cargar();
+                }
+            }
+            catch (Exception ex)
+            {
+
+                MessageBox.Show(ex.ToString());
+            }
+            
+        }
     }
 }

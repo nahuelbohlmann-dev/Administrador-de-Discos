@@ -20,7 +20,7 @@ namespace Business
 
             try
             {
-                datos.ConsultaDB("Select D.Id, Titulo, E.Descripcion Genero, TP.Descripcion Formato, FechaLanzamiento 'Fecha Lanzamiento', UrlImagenTapa From DISCOS D, ESTILOS E, TIPOSEDICION TP Where D.IdEstilo = E.Id AND D.IdTipoEdicion = TP.Id");
+                datos.ConsultaDB("Select D.Id, Titulo, E.Descripcion Genero, TP.Descripcion Formato, FechaLanzamiento 'Fecha Lanzamiento', UrlImagenTapa From DISCOS D, ESTILOS E, TIPOSEDICION TP Where D.IdEstilo = E.Id AND D.IdTipoEdicion = TP.Id AND D.Activo = 1");
                 datos.LecturaDB();
 
                 while (datos.Lector.Read())
@@ -105,6 +105,26 @@ namespace Business
             {
                 datos.ConsultaDB("Delete From DISCOS Where Id = " + id + "");
                 datos.AccionDB();
+            }
+            catch (Exception ex)
+            {
+
+                throw ex;
+            }
+            finally
+            {
+                datos.CerrarConexion();
+            }
+        }
+
+        public void Desactivar_Disco(int id)
+        {
+            AccesoDatos datos = new AccesoDatos();
+            try
+            {
+                datos.ConsultaDB("Update DISCOS set Activo = 0 Where id = " + id + "");
+                datos.AccionDB();
+
             }
             catch (Exception ex)
             {
