@@ -138,12 +138,12 @@ namespace Administrador_de_Discos
             
         }
 
-        private void btnFiltroRapido_Click(object sender, EventArgs e)
+        private void txtFiltroRapido_TextChanged(object sender, EventArgs e)
         {
             List<Disco> listafiltrada;
             string filtro = txtFiltroRapido.Text;
 
-            if(filtro != "")
+            if (filtro != "")
             {
                 //uso de expresion lambda. En cada vuelta guarda un objeto y despues el siguiente y asi
                 //Si el titulo almacenado (en esta vuelta) contiene al titulo que esta en la caja de texto, entonces devuelve ese objeto

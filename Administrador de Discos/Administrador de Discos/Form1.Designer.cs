@@ -36,7 +36,6 @@
             this.btnDesactivar = new System.Windows.Forms.Button();
             this.lblFiltroRapido = new System.Windows.Forms.Label();
             this.txtFiltroRapido = new System.Windows.Forms.TextBox();
-            this.btnFiltroRapido = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDiscos)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbDisco)).BeginInit();
             this.SuspendLayout();
@@ -119,23 +118,13 @@
             this.txtFiltroRapido.Name = "txtFiltroRapido";
             this.txtFiltroRapido.Size = new System.Drawing.Size(269, 22);
             this.txtFiltroRapido.TabIndex = 7;
-            // 
-            // btnFiltroRapido
-            // 
-            this.btnFiltroRapido.Location = new System.Drawing.Point(404, 6);
-            this.btnFiltroRapido.Name = "btnFiltroRapido";
-            this.btnFiltroRapido.Size = new System.Drawing.Size(97, 36);
-            this.btnFiltroRapido.TabIndex = 8;
-            this.btnFiltroRapido.Text = "Buscar";
-            this.btnFiltroRapido.UseVisualStyleBackColor = true;
-            this.btnFiltroRapido.Click += new System.EventHandler(this.btnFiltroRapido_Click);
+            this.txtFiltroRapido.TextChanged += new System.EventHandler(this.txtFiltroRapido_TextChanged);
             // 
             // FrmDiscos
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1114, 450);
-            this.Controls.Add(this.btnFiltroRapido);
             this.Controls.Add(this.txtFiltroRapido);
             this.Controls.Add(this.lblFiltroRapido);
             this.Controls.Add(this.btnDesactivar);
@@ -165,7 +154,6 @@
         private System.Windows.Forms.Button btnDesactivar;
         private System.Windows.Forms.Label lblFiltroRapido;
         private System.Windows.Forms.TextBox txtFiltroRapido;
-        private System.Windows.Forms.Button btnFiltroRapido;
     }
 }
 
