@@ -9,6 +9,8 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Business;
+using System.IO;
+using System.Configuration;
 
 namespace Administrador_de_Discos
 {
@@ -18,6 +20,7 @@ namespace Administrador_de_Discos
         //cuando se Modifique un disco, va a estar cargado con el parametro pasado
         //En pocas palabras sirve para rellenar los campos en la form si es que se va a modificar el disco
         private Disco disco = null;
+        private OpenFileDialog archivo = null;
         public frmAltaDisco()
         {
             InitializeComponent();
@@ -70,6 +73,14 @@ namespace Administrador_de_Discos
                     business.Modificar_Disco(disco);
                     this.Close();
                 }
+
+                //si se acepta, se guarda la imagen subida localmente en la carpeta. Solo si existe
+                //!(txtUrlImagen.Text.ToLower().Contains("http")) sirve para verificar que no haya una url de internet, ya que despues de subir una imagen local se puede cambiar https, lo cual seria un fallo de prevision
+                if (archivo != null && !(txtUrlImagen.Text.ToLower().Contains("http")))
+                {
+                    //faltaria validacion por si se agregan mismas imagenes (locales) en diferentes registros
+                    File.Copy(archivo.FileName, ConfigurationManager.AppSettings["disco-app"] + archivo.SafeFileName);
+                }
                 
             }
             catch (Exception ex)
@@ -121,6 +132,19 @@ namespace Administrador_de_Discos
             catch (Exception)
             {
                 pbxDisco.Load("https://img.icons8.com/color/1200/image.jpg");
+            }
+        }
+
+        private void btnAgregarImagenLocal_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog archivo = new OpenFileDialog();
+            archivo.Filter = "jpg|*.jpg;|jpeg|*.jpeg;|png|*.png;|webp|*.webp";
+
+            //showdialog abre el file explorer, donde aparece Ok y Cancel
+            if(archivo.ShowDialog() == DialogResult.OK)
+            {
+                txtUrlImagen.Text = archivo.FileName;
+                CargarImagen(archivo.FileName);
             }
         }
     }

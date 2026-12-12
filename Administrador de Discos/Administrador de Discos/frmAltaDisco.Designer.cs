@@ -41,6 +41,7 @@
             this.lblUrlImagen = new System.Windows.Forms.Label();
             this.txtUrlImagen = new System.Windows.Forms.TextBox();
             this.pbxDisco = new System.Windows.Forms.PictureBox();
+            this.btnAgregarImagenLocal = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.pbxDisco)).BeginInit();
             this.SuspendLayout();
             // 
@@ -158,11 +159,22 @@
             this.pbxDisco.TabIndex = 16;
             this.pbxDisco.TabStop = false;
             // 
+            // btnAgregarImagenLocal
+            // 
+            this.btnAgregarImagenLocal.Location = new System.Drawing.Point(331, 221);
+            this.btnAgregarImagenLocal.Name = "btnAgregarImagenLocal";
+            this.btnAgregarImagenLocal.Size = new System.Drawing.Size(29, 23);
+            this.btnAgregarImagenLocal.TabIndex = 17;
+            this.btnAgregarImagenLocal.Text = "+";
+            this.btnAgregarImagenLocal.UseVisualStyleBackColor = true;
+            this.btnAgregarImagenLocal.Click += new System.EventHandler(this.btnAgregarImagenLocal_Click);
+            // 
             // frmAltaDisco
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(667, 403);
+            this.Controls.Add(this.btnAgregarImagenLocal);
             this.Controls.Add(this.pbxDisco);
             this.Controls.Add(this.txtUrlImagen);
             this.Controls.Add(this.lblUrlImagen);
@@ -201,5 +213,6 @@
         private System.Windows.Forms.Label lblUrlImagen;
         private System.Windows.Forms.TextBox txtUrlImagen;
         private System.Windows.Forms.PictureBox pbxDisco;
+        private System.Windows.Forms.Button btnAgregarImagenLocal;
     }
 }
