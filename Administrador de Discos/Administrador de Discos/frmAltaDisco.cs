@@ -147,5 +147,6 @@ namespace Administrador_de_Discos
                 CargarImagen(archivo.FileName);
             }
         }
+
     }
 }

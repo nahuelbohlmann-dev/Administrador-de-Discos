@@ -184,7 +184,7 @@ namespace Business
                             case "Mes":
                                 consulta += "MONTH(FechaLanzamiento) = '" + filtro + "'";
                                 break;
-                            case "Fecha exacta (AAAA-MM-DD)":
+                            case "Fecha Exacta":
                                 consulta += "FechaLanzamiento = '" + filtro + "'";
                                 break;
                         }

@@ -43,8 +43,13 @@
             this.lblFiltroAvanzado = new System.Windows.Forms.Label();
             this.txtFiltroAvanzado = new System.Windows.Forms.TextBox();
             this.btnBuscar = new System.Windows.Forms.Button();
+            this.dtpFiltroFecha = new System.Windows.Forms.DateTimePicker();
+            this.nudFiltroAnio = new System.Windows.Forms.NumericUpDown();
+            this.nudFiltroMes = new System.Windows.Forms.NumericUpDown();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDiscos)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbDisco)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudFiltroAnio)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudFiltroMes)).BeginInit();
             this.SuspendLayout();
             // 
             // dgvDiscos
@@ -163,6 +168,7 @@
             this.cboCriterio.Name = "cboCriterio";
             this.cboCriterio.Size = new System.Drawing.Size(212, 24);
             this.cboCriterio.TabIndex = 11;
+            this.cboCriterio.SelectedIndexChanged += new System.EventHandler(this.cboCriterio_SelectedIndexChanged);
             // 
             // lblFiltroAvanzado
             // 
@@ -190,11 +196,60 @@
             this.btnBuscar.UseVisualStyleBackColor = true;
             this.btnBuscar.Click += new System.EventHandler(this.btnBuscar_Click);
             // 
+            // dtpFiltroFecha
+            // 
+            this.dtpFiltroFecha.Location = new System.Drawing.Point(608, 488);
+            this.dtpFiltroFecha.Name = "dtpFiltroFecha";
+            this.dtpFiltroFecha.Size = new System.Drawing.Size(213, 22);
+            this.dtpFiltroFecha.TabIndex = 15;
+            // 
+            // nudFiltroAnio
+            // 
+            this.nudFiltroAnio.Location = new System.Drawing.Point(609, 489);
+            this.nudFiltroAnio.Maximum = new decimal(new int[] {
+            2100,
+            0,
+            0,
+            0});
+            this.nudFiltroAnio.Minimum = new decimal(new int[] {
+            1950,
+            0,
+            0,
+            0});
+            this.nudFiltroAnio.Name = "nudFiltroAnio";
+            this.nudFiltroAnio.Size = new System.Drawing.Size(212, 22);
+            this.nudFiltroAnio.TabIndex = 16;
+            // 
+            // nudFiltroMes
+            // 
+            this.nudFiltroMes.Location = new System.Drawing.Point(608, 490);
+            this.nudFiltroMes.Maximum = new decimal(new int[] {
+            12,
+            0,
+            0,
+            0});
+            this.nudFiltroMes.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.nudFiltroMes.Name = "nudFiltroMes";
+            this.nudFiltroMes.Size = new System.Drawing.Size(212, 22);
+            this.nudFiltroMes.TabIndex = 17;
+            this.nudFiltroMes.Value = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            // 
             // FrmDiscos
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1114, 542);
+            this.Controls.Add(this.nudFiltroMes);
+            this.Controls.Add(this.nudFiltroAnio);
+            this.Controls.Add(this.dtpFiltroFecha);
             this.Controls.Add(this.btnBuscar);
             this.Controls.Add(this.txtFiltroAvanzado);
             this.Controls.Add(this.lblFiltroAvanzado);
@@ -216,6 +271,8 @@
             this.Load += new System.EventHandler(this.FrmDiscos_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvDiscos)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbDisco)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudFiltroAnio)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudFiltroMes)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -238,6 +295,9 @@
         private System.Windows.Forms.Label lblFiltroAvanzado;
         private System.Windows.Forms.TextBox txtFiltroAvanzado;
         private System.Windows.Forms.Button btnBuscar;
+        private System.Windows.Forms.DateTimePicker dtpFiltroFecha;
+        private System.Windows.Forms.NumericUpDown nudFiltroAnio;
+        private System.Windows.Forms.NumericUpDown nudFiltroMes;
     }
 }
 

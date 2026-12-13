@@ -18,6 +18,7 @@ namespace Administrador_de_Discos
         public FrmDiscos()
         {
             InitializeComponent();
+            FiltroFecha(0);
         }
 
         private void FrmDiscos_Load(object sender, EventArgs e)
@@ -61,6 +62,51 @@ namespace Administrador_de_Discos
             //es innecesario ver la url de la imagen, entonces se quita su visibilidad
             dgvDiscos.Columns["UrlImagen"].Visible = false;
             dgvDiscos.Columns["Id"].Visible = false;
+        }
+
+        private void FiltroFecha(int opt)
+        {
+            //if (activo)
+            //{
+            //    dtpFiltroFecha.Visible = true;
+            //    txtFiltroAvanzado.Visible = false;
+            //    //txtFiltroAvanzado.Text = dtpFiltroFecha.Value.ToString();
+            //}
+            //else
+            //{
+            //    dtpFiltroFecha.Visible = false;
+            //    txtFiltroAvanzado.Visible = true;
+            //}
+            
+            switch (opt)
+            {
+                case 1: //Año
+                    nudFiltroAnio.Visible = true;
+                    break;
+                case 2: //Mes
+                    nudFiltroMes.Visible = true;
+                    break;
+                case 3: //Fecha Exacta
+                    dtpFiltroFecha.Visible = true;
+                    break;
+                default:
+                    break;
+            }
+
+            if(opt != 1)
+            {
+                nudFiltroAnio.Visible = false;
+            }
+
+            if(opt != 2)
+            {
+                nudFiltroMes.Visible = false;
+            }
+
+            if(opt != 3)
+            {
+                dtpFiltroFecha.Visible = false;
+            }
         }
 
         private void CargarImagen(string imagen)
@@ -173,7 +219,7 @@ namespace Administrador_de_Discos
                 cboCriterio.Items.Clear();
                 cboCriterio.Items.Add("Año");
                 cboCriterio.Items.Add("Mes");
-                cboCriterio.Items.Add("Fecha exacta (AAAA-MM-DD)");
+                cboCriterio.Items.Add("Fecha Exacta");
             }
             else
             {
@@ -189,10 +235,48 @@ namespace Administrador_de_Discos
             DiscoBusiness business = new DiscoBusiness();
             try
             {
-                string campo = cboCampo.SelectedItem.ToString();
-                string criterio = cboCriterio.SelectedItem.ToString();
-                string filtro = txtFiltroAvanzado.Text;
-                dgvDiscos.DataSource = business.filtrar(campo, criterio, filtro);
+                if (cboCampo.SelectedItem != null && cboCriterio.SelectedItem != null && (txtFiltroAvanzado.Text != "" || dtpFiltroFecha.Value != DateTime.Now))
+                {
+                    string campo = cboCampo.SelectedItem.ToString();
+                    string criterio = cboCriterio.SelectedItem.ToString();
+                    string filtro;
+                    //if (criterio == "Fecha Exacta")
+                    //{
+                    //    filtro = dtpFiltroFecha.Value.ToString();
+                    //}
+                    //else
+                    //{
+                    //    filtro = txtFiltroAvanzado.Text;
+                    //}
+                    if(campo == "Fecha Lanzamiento")
+                    {
+                        switch (criterio)
+                        {
+                            case "Año":
+                                filtro = (Convert.ToInt32(nudFiltroAnio.Value)).ToString();
+                                break;
+                            case "Mes":
+                                filtro = (Convert.ToInt32(nudFiltroMes)).ToString();
+                                break;
+                            case "Fecha Exacta":
+                                filtro = dtpFiltroFecha.Value.ToString();
+                                break;
+                            default:
+                                filtro = txtFiltroAvanzado.Text;
+                                break;
+                        }
+                    }
+                    else
+                    {
+                        filtro = txtFiltroAvanzado.Text;
+                    }
+
+                    dgvDiscos.DataSource = business.filtrar(campo, criterio, filtro);
+                }
+                else
+                {
+                    MessageBox.Show("Es obligatorio rellenar los campos para utilizar Filtro Avanzado", "Rellenar campos", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+                }
 
 
             }
@@ -200,6 +284,30 @@ namespace Administrador_de_Discos
             {
 
                 throw ex;
+            }
+        }
+
+        private void cboCriterio_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            string criterio = cboCriterio.SelectedItem.ToString();
+            if(cboCampo.SelectedItem.ToString() == "Fecha Lanzamiento")
+            {
+                switch (criterio)
+                {
+                    case "Año":
+                        FiltroFecha(1);
+                        break;
+                    case "Mes":
+                        FiltroFecha(2);
+                        break;
+                    case "Fecha Exacta":
+                        FiltroFecha(3);
+                        break;
+                }
+            }
+            else
+            {
+                FiltroFecha(0);
             }
         }
     }
