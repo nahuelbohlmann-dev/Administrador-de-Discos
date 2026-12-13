@@ -109,6 +109,22 @@ namespace Administrador_de_Discos
             }
         }
 
+        //metodo para verificar si hay una fila elegida o no se elegio nada (fila null)
+        private bool DiscoSeleccionado()
+        {
+            DataGridViewRow fila_seleccionada = dgvDiscos.CurrentRow;
+
+            if(fila_seleccionada != null)
+            {
+                return true;
+            }
+            else
+            {
+                MessageBox.Show("Primero debes elegir un disco", "Ningun disco seleccionado", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+        }
+
         private void CargarImagen(string imagen)
         {
             try
@@ -132,12 +148,17 @@ namespace Administrador_de_Discos
         {
             //para cargar los datos del disco seleccionado
             Disco seleccionado;
-            seleccionado = (Disco)dgvDiscos.CurrentRow.DataBoundItem;
 
-            //utilizacion de mismo formulario para modificar disco, solo que con constructor de la form sobrecargado
-            frmAltaDisco modif_disco = new frmAltaDisco(seleccionado);
-            modif_disco.ShowDialog();
-            Cargar();
+            //verificar si disco se selecciono
+            if (DiscoSeleccionado())
+            {
+                seleccionado = (Disco)dgvDiscos.CurrentRow.DataBoundItem;
+
+                //utilizacion de mismo formulario para modificar disco, solo que con constructor de la form sobrecargado
+                frmAltaDisco modif_disco = new frmAltaDisco(seleccionado);
+                modif_disco.ShowDialog();
+                Cargar();
+            }
         }
 
         private void btnEliminar_Click(object sender, EventArgs e)
@@ -146,15 +167,19 @@ namespace Administrador_de_Discos
             Disco seleccionado;
             try
             {
-                //mensaje bimodal: primero responder para que se realice la accion o no
-                DialogResult respuesta = MessageBox.Show("¿Estas seguro?\n Esta accion no es reversible", "Eliminar Disco", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-
-                //si el mensaje bimodal da el Yes, entonces se continua con la eliminacion
-                if(respuesta == DialogResult.Yes)
+                //verificar si disco se selecciono
+                if (DiscoSeleccionado())
                 {
-                    seleccionado = (Disco)dgvDiscos.CurrentRow.DataBoundItem;
-                    business.Eliminar_Disco(seleccionado.Id);
-                    Cargar();
+                    //mensaje bimodal: primero responder para que se realice la accion o no
+                    DialogResult respuesta = MessageBox.Show("¿Estas seguro?\n Esta accion no es reversible", "Eliminar Disco", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+
+                    //si el mensaje bimodal da el Yes, entonces se continua con la eliminacion
+                    if(respuesta == DialogResult.Yes)
+                    {
+                        seleccionado = (Disco)dgvDiscos.CurrentRow.DataBoundItem;
+                        business.Eliminar_Disco(seleccionado.Id);
+                        Cargar();
+                    }
                 }
             }
             catch (Exception ex)
@@ -170,19 +195,23 @@ namespace Administrador_de_Discos
             Disco seleccionado;
             try
             {
-                DialogResult respuesta = MessageBox.Show("¿Dar de baja el disco?\n Esta accion es reversible, solo oculta el registro", "Dar de baja disco", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-
-                if(respuesta == DialogResult.Yes)
+                //verifica si se selecciono un disco
+                if(DiscoSeleccionado())
                 {
-                    seleccionado = (Disco)dgvDiscos.CurrentRow.DataBoundItem;
-                    business.Desactivar_Disco(seleccionado.Id);
-                    Cargar();
+                    DialogResult respuesta = MessageBox.Show("¿Dar de baja el disco?\n Esta accion es reversible, solo oculta el registro", "Dar de baja disco", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+                    if (respuesta == DialogResult.Yes)
+                    {
+                        seleccionado = (Disco)dgvDiscos.CurrentRow.DataBoundItem;
+                        business.Desactivar_Disco(seleccionado.Id);
+                        Cargar();
+                    }
                 }
+          
             }
             catch (Exception ex)
             {
-
-                MessageBox.Show(ex.ToString());
+                throw ex;
             }
             
         }

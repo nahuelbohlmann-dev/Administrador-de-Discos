@@ -60,26 +60,37 @@ namespace Administrador_de_Discos
                 disco.UrlImagen = txtUrlImagen.Text;
                 disco.FechaLanzamiento = dtpFechaLanzamiento.Value;
 
-                //se verifica de nuevo a traves del id
-                if(disco.Id == 0)
-                {
-                    //se agrega disco
-                    business.Agregar_Disco(disco);
-                    MessageBox.Show("Agregado exitosamente");
+                if(disco.Titulo != "")
+                { 
+                    //se verifica de nuevo a traves del id
+                    if(disco.Id == 0)
+                    {
+                        //se agrega disco
+                        business.Agregar_Disco(disco);
+                        MessageBox.Show("Agregado exitosamente");
+                    }
+                    else
+                    {
+                        //se modifica disco
+                        business.Modificar_Disco(disco);
+                        this.Close();
+                    }
+
+                    //si se acepta, se guarda la imagen subida localmente en la carpeta. Solo si existe
+                    //!(txtUrlImagen.Text.ToLower().Contains("http")) sirve para verificar que no haya una url de internet, ya que despues de subir una imagen local se puede cambiar https, lo cual seria un fallo de prevision
+                    if (archivo != null && !(txtUrlImagen.Text.ToLower().Contains("http")))
+                    {
+                        //faltaria validacion por si se agregan mismas imagenes (locales) en diferentes registros
+                        File.Copy(archivo.FileName, ConfigurationManager.AppSettings["disco-app"] + archivo.SafeFileName);
+                    }
+
+                    //despues de haber agregado, se cierra la form
+                    this.Close();
+
                 }
                 else
                 {
-                    //se modifica disco
-                    business.Modificar_Disco(disco);
-                    this.Close();
-                }
-
-                //si se acepta, se guarda la imagen subida localmente en la carpeta. Solo si existe
-                //!(txtUrlImagen.Text.ToLower().Contains("http")) sirve para verificar que no haya una url de internet, ya que despues de subir una imagen local se puede cambiar https, lo cual seria un fallo de prevision
-                if (archivo != null && !(txtUrlImagen.Text.ToLower().Contains("http")))
-                {
-                    //faltaria validacion por si se agregan mismas imagenes (locales) en diferentes registros
-                    File.Copy(archivo.FileName, ConfigurationManager.AppSettings["disco-app"] + archivo.SafeFileName);
+                    MessageBox.Show("El titulo no puede estar vacio", "Titulo es obligatorio", MessageBoxButtons.OK, MessageBoxIcon.Stop);
                 }
                 
             }
