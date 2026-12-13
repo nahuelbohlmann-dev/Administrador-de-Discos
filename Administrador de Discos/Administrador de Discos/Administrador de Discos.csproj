@@ -59,13 +59,28 @@
     <Compile Include="frmAltaDisco.Designer.cs">
       <DependentUpon>frmAltaDisco.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmNuevoFormato.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmNuevoFormato.Designer.cs">
+      <DependentUpon>frmNuevoFormato.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmNuevoGenero.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmNuevoGenero.Designer.cs">
+      <DependentUpon>frmNuevoGenero.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmAltaDisco.resx">
-      <DependentUpon>frmAltaDisco.cs</DependentUpon>
+    <EmbeddedResource Include="frmNuevoFormato.resx">
+      <DependentUpon>frmNuevoFormato.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmNuevoGenero.resx">
+      <DependentUpon>frmNuevoGenero.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

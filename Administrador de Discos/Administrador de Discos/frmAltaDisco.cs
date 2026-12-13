@@ -15,7 +15,7 @@ using System.Configuration;
 namespace Administrador_de_Discos
 {
     public partial class frmAltaDisco : Form
-    {  
+    {
         //cuando se Agrege un disco, va estar nulo
         //cuando se Modifique un disco, va a estar cargado con el parametro pasado
         //En pocas palabras sirve para rellenar los campos en la form si es que se va a modificar el disco
@@ -45,10 +45,10 @@ namespace Administrador_de_Discos
             DiscoBusiness business = new DiscoBusiness();
 
             try
-            {   
+            {
                 //se verifica si que quiere agregar un disco o modificar un disco
                 //si esta null, significa que se agrega un disco nuevo. Si disco no esta en null, se modifica el mismo
-                if(disco == null)
+                if (disco == null)
                 {
                     //se instancia al disco para que referencie a un espacio de memoria y no a null
                     disco = new Disco();
@@ -60,10 +60,10 @@ namespace Administrador_de_Discos
                 disco.UrlImagen = txtUrlImagen.Text;
                 disco.FechaLanzamiento = dtpFechaLanzamiento.Value;
 
-                if(disco.Titulo != "")
-                { 
+                if (disco.Titulo != "")
+                {
                     //se verifica de nuevo a traves del id
-                    if(disco.Id == 0)
+                    if (disco.Id == 0)
                     {
                         //se agrega disco
                         business.Agregar_Disco(disco);
@@ -92,12 +92,12 @@ namespace Administrador_de_Discos
                 {
                     MessageBox.Show("El titulo no puede estar vacio", "Titulo es obligatorio", MessageBoxButtons.OK, MessageBoxIcon.Stop);
                 }
-                
+
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
-        
+
             }
         }
 
@@ -111,7 +111,7 @@ namespace Administrador_de_Discos
                 cbxGenero.DataSource = estilobusiness.Listar();
                 cbxFormato.DataSource = tipoedicionbusiness.Listar();
 
-                if(disco != null)
+                if (disco != null)
                 {
                     txtTitulo.Text = disco.Titulo;
                     cbxGenero.Text = disco.Genero.ToString();
@@ -152,7 +152,7 @@ namespace Administrador_de_Discos
             archivo.Filter = "jpg|*.jpg;|jpeg|*.jpeg;|png|*.png;|webp|*.webp";
 
             //showdialog abre el file explorer, donde aparece Ok y Cancel
-            if(archivo.ShowDialog() == DialogResult.OK)
+            if (archivo.ShowDialog() == DialogResult.OK)
             {
                 txtUrlImagen.Text = archivo.FileName;
                 CargarImagen(archivo.FileName);

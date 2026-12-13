@@ -339,5 +339,35 @@ namespace Administrador_de_Discos
                 FiltroFecha(0);
             }
         }
+
+        private void btnNuevoGenero_Click(object sender, EventArgs e)
+        {
+            frmNuevoGenero nuevo_genero = new frmNuevoGenero();
+            nuevo_genero.ShowDialog();
+            Cargar();
+        }
+
+        private void btnNuevoFormato_Click(object sender, EventArgs e)
+        {
+            frmNuevoFormato nuevo_formato = new frmNuevoFormato();
+            nuevo_formato.ShowDialog();
+            Cargar();
+        }
+
+        private void btnModificarGenero_Click(object sender, EventArgs e)
+        {
+            frmNuevoGenero modif_genero = new frmNuevoGenero();
+            modif_genero.Text = "Modificar Genero";
+            modif_genero.ShowDialog();
+            Cargar();
+        }
+
+        private void btnModificarFormato_Click(object sender, EventArgs e)
+        {
+            frmNuevoFormato modif_formato = new frmNuevoFormato();
+            modif_formato.Text = "Modificar Formato";
+            modif_formato.ShowDialog();
+            Cargar();
+        }
     }
 }

@@ -46,17 +46,25 @@
             this.dtpFiltroFecha = new System.Windows.Forms.DateTimePicker();
             this.nudFiltroAnio = new System.Windows.Forms.NumericUpDown();
             this.nudFiltroMes = new System.Windows.Forms.NumericUpDown();
+            this.btnNuevoFormato = new System.Windows.Forms.Button();
+            this.gbGenero = new System.Windows.Forms.GroupBox();
+            this.btnNuevoGenero = new System.Windows.Forms.Button();
+            this.btnModificarGenero = new System.Windows.Forms.Button();
+            this.gbFormato = new System.Windows.Forms.GroupBox();
+            this.btnModificarFormato = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDiscos)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbDisco)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudFiltroAnio)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudFiltroMes)).BeginInit();
+            this.gbGenero.SuspendLayout();
+            this.gbFormato.SuspendLayout();
             this.SuspendLayout();
             // 
             // dgvDiscos
             // 
             this.dgvDiscos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvDiscos.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically;
-            this.dgvDiscos.Location = new System.Drawing.Point(24, 48);
+            this.dgvDiscos.Location = new System.Drawing.Point(24, 91);
             this.dgvDiscos.MultiSelect = false;
             this.dgvDiscos.Name = "dgvDiscos";
             this.dgvDiscos.RowHeadersWidth = 51;
@@ -68,7 +76,7 @@
             // 
             // pbDisco
             // 
-            this.pbDisco.Location = new System.Drawing.Point(809, 48);
+            this.pbDisco.Location = new System.Drawing.Point(809, 91);
             this.pbDisco.Name = "pbDisco";
             this.pbDisco.Size = new System.Drawing.Size(293, 251);
             this.pbDisco.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -77,7 +85,7 @@
             // 
             // btnAltaDisco
             // 
-            this.btnAltaDisco.Location = new System.Drawing.Point(24, 390);
+            this.btnAltaDisco.Location = new System.Drawing.Point(24, 433);
             this.btnAltaDisco.Name = "btnAltaDisco";
             this.btnAltaDisco.Size = new System.Drawing.Size(97, 36);
             this.btnAltaDisco.TabIndex = 2;
@@ -87,7 +95,7 @@
             // 
             // btnModificar
             // 
-            this.btnModificar.Location = new System.Drawing.Point(143, 390);
+            this.btnModificar.Location = new System.Drawing.Point(143, 433);
             this.btnModificar.Name = "btnModificar";
             this.btnModificar.Size = new System.Drawing.Size(97, 36);
             this.btnModificar.TabIndex = 3;
@@ -97,7 +105,7 @@
             // 
             // btnEliminar
             // 
-            this.btnEliminar.Location = new System.Drawing.Point(263, 390);
+            this.btnEliminar.Location = new System.Drawing.Point(263, 433);
             this.btnEliminar.Name = "btnEliminar";
             this.btnEliminar.Size = new System.Drawing.Size(97, 36);
             this.btnEliminar.TabIndex = 4;
@@ -107,7 +115,7 @@
             // 
             // btnDesactivar
             // 
-            this.btnDesactivar.Location = new System.Drawing.Point(386, 390);
+            this.btnDesactivar.Location = new System.Drawing.Point(386, 433);
             this.btnDesactivar.Name = "btnDesactivar";
             this.btnDesactivar.Size = new System.Drawing.Size(97, 36);
             this.btnDesactivar.TabIndex = 5;
@@ -118,7 +126,7 @@
             // lblFiltroRapido
             // 
             this.lblFiltroRapido.AutoSize = true;
-            this.lblFiltroRapido.Location = new System.Drawing.Point(43, 9);
+            this.lblFiltroRapido.Location = new System.Drawing.Point(43, 52);
             this.lblFiltroRapido.Name = "lblFiltroRapido";
             this.lblFiltroRapido.Size = new System.Drawing.Size(69, 32);
             this.lblFiltroRapido.TabIndex = 6;
@@ -126,7 +134,7 @@
             // 
             // txtFiltroRapido
             // 
-            this.txtFiltroRapido.Location = new System.Drawing.Point(118, 19);
+            this.txtFiltroRapido.Location = new System.Drawing.Point(118, 62);
             this.txtFiltroRapido.Name = "txtFiltroRapido";
             this.txtFiltroRapido.Size = new System.Drawing.Size(269, 22);
             this.txtFiltroRapido.TabIndex = 7;
@@ -135,7 +143,7 @@
             // lblCampo
             // 
             this.lblCampo.AutoSize = true;
-            this.lblCampo.Location = new System.Drawing.Point(24, 489);
+            this.lblCampo.Location = new System.Drawing.Point(24, 532);
             this.lblCampo.Name = "lblCampo";
             this.lblCampo.Size = new System.Drawing.Size(51, 16);
             this.lblCampo.TabIndex = 8;
@@ -145,7 +153,7 @@
             // 
             this.cboCampo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboCampo.FormattingEnabled = true;
-            this.cboCampo.Location = new System.Drawing.Point(74, 486);
+            this.cboCampo.Location = new System.Drawing.Point(74, 529);
             this.cboCampo.Name = "cboCampo";
             this.cboCampo.Size = new System.Drawing.Size(155, 24);
             this.cboCampo.TabIndex = 9;
@@ -154,7 +162,7 @@
             // lblCriterio
             // 
             this.lblCriterio.AutoSize = true;
-            this.lblCriterio.Location = new System.Drawing.Point(260, 489);
+            this.lblCriterio.Location = new System.Drawing.Point(260, 532);
             this.lblCriterio.Name = "lblCriterio";
             this.lblCriterio.Size = new System.Drawing.Size(49, 16);
             this.lblCriterio.TabIndex = 10;
@@ -164,7 +172,7 @@
             // 
             this.cboCriterio.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboCriterio.FormattingEnabled = true;
-            this.cboCriterio.Location = new System.Drawing.Point(315, 486);
+            this.cboCriterio.Location = new System.Drawing.Point(315, 529);
             this.cboCriterio.Name = "cboCriterio";
             this.cboCriterio.Size = new System.Drawing.Size(212, 24);
             this.cboCriterio.TabIndex = 11;
@@ -173,7 +181,7 @@
             // lblFiltroAvanzado
             // 
             this.lblFiltroAvanzado.AutoSize = true;
-            this.lblFiltroAvanzado.Location = new System.Drawing.Point(566, 489);
+            this.lblFiltroAvanzado.Location = new System.Drawing.Point(566, 532);
             this.lblFiltroAvanzado.Name = "lblFiltroAvanzado";
             this.lblFiltroAvanzado.Size = new System.Drawing.Size(36, 16);
             this.lblFiltroAvanzado.TabIndex = 12;
@@ -181,14 +189,14 @@
             // 
             // txtFiltroAvanzado
             // 
-            this.txtFiltroAvanzado.Location = new System.Drawing.Point(608, 486);
+            this.txtFiltroAvanzado.Location = new System.Drawing.Point(608, 529);
             this.txtFiltroAvanzado.Name = "txtFiltroAvanzado";
             this.txtFiltroAvanzado.Size = new System.Drawing.Size(195, 22);
             this.txtFiltroAvanzado.TabIndex = 13;
             // 
             // btnBuscar
             // 
-            this.btnBuscar.Location = new System.Drawing.Point(827, 489);
+            this.btnBuscar.Location = new System.Drawing.Point(827, 532);
             this.btnBuscar.Name = "btnBuscar";
             this.btnBuscar.Size = new System.Drawing.Size(91, 23);
             this.btnBuscar.TabIndex = 14;
@@ -198,14 +206,14 @@
             // 
             // dtpFiltroFecha
             // 
-            this.dtpFiltroFecha.Location = new System.Drawing.Point(608, 488);
+            this.dtpFiltroFecha.Location = new System.Drawing.Point(608, 531);
             this.dtpFiltroFecha.Name = "dtpFiltroFecha";
             this.dtpFiltroFecha.Size = new System.Drawing.Size(213, 22);
             this.dtpFiltroFecha.TabIndex = 15;
             // 
             // nudFiltroAnio
             // 
-            this.nudFiltroAnio.Location = new System.Drawing.Point(609, 489);
+            this.nudFiltroAnio.Location = new System.Drawing.Point(609, 532);
             this.nudFiltroAnio.Maximum = new decimal(new int[] {
             2100,
             0,
@@ -219,10 +227,15 @@
             this.nudFiltroAnio.Name = "nudFiltroAnio";
             this.nudFiltroAnio.Size = new System.Drawing.Size(212, 22);
             this.nudFiltroAnio.TabIndex = 16;
+            this.nudFiltroAnio.Value = new decimal(new int[] {
+            1950,
+            0,
+            0,
+            0});
             // 
             // nudFiltroMes
             // 
-            this.nudFiltroMes.Location = new System.Drawing.Point(608, 490);
+            this.nudFiltroMes.Location = new System.Drawing.Point(609, 532);
             this.nudFiltroMes.Maximum = new decimal(new int[] {
             12,
             0,
@@ -242,11 +255,76 @@
             0,
             0});
             // 
+            // btnNuevoFormato
+            // 
+            this.btnNuevoFormato.Location = new System.Drawing.Point(6, 21);
+            this.btnNuevoFormato.Name = "btnNuevoFormato";
+            this.btnNuevoFormato.Size = new System.Drawing.Size(88, 33);
+            this.btnNuevoFormato.TabIndex = 19;
+            this.btnNuevoFormato.Text = "Nuevo";
+            this.btnNuevoFormato.UseVisualStyleBackColor = true;
+            this.btnNuevoFormato.Click += new System.EventHandler(this.btnNuevoFormato_Click);
+            // 
+            // gbGenero
+            // 
+            this.gbGenero.BackColor = System.Drawing.SystemColors.Control;
+            this.gbGenero.Controls.Add(this.btnModificarGenero);
+            this.gbGenero.Controls.Add(this.btnNuevoGenero);
+            this.gbGenero.Location = new System.Drawing.Point(609, 12);
+            this.gbGenero.Name = "gbGenero";
+            this.gbGenero.Size = new System.Drawing.Size(212, 71);
+            this.gbGenero.TabIndex = 20;
+            this.gbGenero.TabStop = false;
+            this.gbGenero.Text = "Genero";
+            // 
+            // btnNuevoGenero
+            // 
+            this.btnNuevoGenero.Location = new System.Drawing.Point(6, 21);
+            this.btnNuevoGenero.Name = "btnNuevoGenero";
+            this.btnNuevoGenero.Size = new System.Drawing.Size(88, 33);
+            this.btnNuevoGenero.TabIndex = 18;
+            this.btnNuevoGenero.Text = "Nuevo";
+            this.btnNuevoGenero.UseVisualStyleBackColor = true;
+            this.btnNuevoGenero.Click += new System.EventHandler(this.btnNuevoGenero_Click);
+            // 
+            // btnModificarGenero
+            // 
+            this.btnModificarGenero.Location = new System.Drawing.Point(106, 21);
+            this.btnModificarGenero.Name = "btnModificarGenero";
+            this.btnModificarGenero.Size = new System.Drawing.Size(88, 33);
+            this.btnModificarGenero.TabIndex = 19;
+            this.btnModificarGenero.Text = "Modificar";
+            this.btnModificarGenero.UseVisualStyleBackColor = true;
+            this.btnModificarGenero.Click += new System.EventHandler(this.btnModificarGenero_Click);
+            // 
+            // gbFormato
+            // 
+            this.gbFormato.Controls.Add(this.btnModificarFormato);
+            this.gbFormato.Controls.Add(this.btnNuevoFormato);
+            this.gbFormato.Location = new System.Drawing.Point(827, 14);
+            this.gbFormato.Name = "gbFormato";
+            this.gbFormato.Size = new System.Drawing.Size(212, 71);
+            this.gbFormato.TabIndex = 21;
+            this.gbFormato.TabStop = false;
+            this.gbFormato.Text = "Formato";
+            // 
+            // btnModificarFormato
+            // 
+            this.btnModificarFormato.Location = new System.Drawing.Point(109, 21);
+            this.btnModificarFormato.Name = "btnModificarFormato";
+            this.btnModificarFormato.Size = new System.Drawing.Size(88, 33);
+            this.btnModificarFormato.TabIndex = 20;
+            this.btnModificarFormato.Text = "Modificar";
+            this.btnModificarFormato.UseVisualStyleBackColor = true;
+            this.btnModificarFormato.Click += new System.EventHandler(this.btnModificarFormato_Click);
+            // 
             // FrmDiscos
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1114, 542);
+            this.ClientSize = new System.Drawing.Size(1114, 616);
+            this.Controls.Add(this.gbFormato);
+            this.Controls.Add(this.gbGenero);
             this.Controls.Add(this.nudFiltroMes);
             this.Controls.Add(this.nudFiltroAnio);
             this.Controls.Add(this.dtpFiltroFecha);
@@ -273,6 +351,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.pbDisco)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudFiltroAnio)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudFiltroMes)).EndInit();
+            this.gbGenero.ResumeLayout(false);
+            this.gbFormato.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -298,6 +378,12 @@
         private System.Windows.Forms.DateTimePicker dtpFiltroFecha;
         private System.Windows.Forms.NumericUpDown nudFiltroAnio;
         private System.Windows.Forms.NumericUpDown nudFiltroMes;
+        private System.Windows.Forms.Button btnNuevoFormato;
+        private System.Windows.Forms.GroupBox gbGenero;
+        private System.Windows.Forms.Button btnModificarGenero;
+        private System.Windows.Forms.Button btnNuevoGenero;
+        private System.Windows.Forms.GroupBox gbFormato;
+        private System.Windows.Forms.Button btnModificarFormato;
     }
 }
 
