@@ -15,6 +15,8 @@ namespace Administrador_de_Discos
     public partial class FrmDiscos : Form
     {
         private List<Disco> listaDisco;
+        private List<Estilo> listaGenero;
+        private List<TipoEdicion> listaFormato;
         public FrmDiscos()
         {
             InitializeComponent();
@@ -23,10 +25,14 @@ namespace Administrador_de_Discos
 
         private void FrmDiscos_Load(object sender, EventArgs e)
         {
-            Cargar();
+            Cargar(1);
             cboCampo.Items.Add("Genero");
             cboCampo.Items.Add("Formato");
             cboCampo.Items.Add("Fecha Lanzamiento");
+
+            cbxVista.Items.Add("Disco");
+            cbxVista.Items.Add("Genero");
+            cbxVista.Items.Add("Formato");
         }
 
         private void dgvDiscos_SelectionChanged(object sender, EventArgs e)
@@ -38,25 +44,103 @@ namespace Administrador_de_Discos
             }
         }
 
-        //Actualiza la vista del DataGridView
-        private void Cargar()
+        private void dgvGenero_SelectionChanged(object sender, EventArgs e)
         {
-            DiscoBusiness business = new DiscoBusiness();
-            //excepcion para evitar que se rompa si UrlImagen es NULL
-            try
+            if(dgvGenero.CurrentRow != null)
             {
-                listaDisco = business.Listar();
-                dgvDiscos.DataSource = listaDisco;
-                OcultarColumnas();
-                CargarImagen(listaDisco[0].UrlImagen);
-            }
-            catch (Exception ex)
-            {
-
-                throw ex;
+                Estilo seleccionado = (Estilo)dgvGenero.CurrentRow.DataBoundItem;
             }
         }
 
+        private void dgvFormato_SelectionChanged(object sender, EventArgs e)
+        {
+            if(dgvFormato.CurrentRow != null)
+            {
+                TipoEdicion seleccionado = (TipoEdicion)dgvFormato.CurrentRow.DataBoundItem;
+            }
+        }
+
+        //Actualiza la vista del DataGridView
+        //Ahora soporta filtrar por Discos, Genero, Formato
+        private void Cargar(int categoria)
+        {
+            switch (categoria)
+            {
+                case 1: //actualiza vista por Disco completo
+                    DiscoBusiness business = new DiscoBusiness();
+                    //excepcion para evitar que se rompa si UrlImagen es NULL
+                    try
+                    {
+                        listaDisco = business.Listar();
+                        dgvDiscos.DataSource = listaDisco;
+                        OcultarColumnas();
+
+                        //manejo de visibilidad de datagridview
+                        dgvDiscos.Visible = true;
+                        dgvGenero.Visible = false;
+                        dgvFormato.Visible = false;
+
+                        //cargar imagen de disco
+                        CargarImagen(listaDisco[0].UrlImagen);
+
+                        //visibilidad imagen
+                        pbDisco.Visible = true;
+                    }
+                    catch (Exception ex)
+                    {
+
+                        throw ex;
+                    }
+                    break;
+                case 2: //actualiza vista por Genero
+                    EstiloBusiness business_genero = new EstiloBusiness();
+
+                    try
+                    {
+                        listaGenero = business_genero.Listar();
+                        dgvGenero.DataSource = listaGenero;
+
+                        //manejo de visibilidad de datagridview
+                        dgvGenero.Visible = true;
+                        dgvDiscos.Visible = false;
+                        dgvFormato.Visible = false;
+
+                        //visibilidad imagen
+                        pbDisco.Visible = false;
+                    }
+                    catch (Exception ex)
+                    {
+
+                        throw ex;
+                    }
+                    break;
+                case 3: //actualiza vista por Formato
+                    TipoedicionBusiness business_formato = new TipoedicionBusiness();
+
+                    try
+                    {
+                        listaFormato = business_formato.Listar();
+                        dgvFormato.DataSource = listaFormato;
+
+                        //manejo de visibilidad de datagridview
+                        dgvFormato.Visible = true;
+                        dgvDiscos.Visible = false;
+                        dgvGenero.Visible = false;
+
+                        //visibilidad imagen
+                        pbDisco.Visible = false;
+                    }
+                    catch (Exception ex)
+                    {
+
+                        throw ex;
+                    }
+                    break;
+
+            }
+        }
+
+        //se oculta columnas en la vista del data grid view (solo para datagridview de disco completo)
         private void OcultarColumnas()
         {
             //es innecesario ver la url de la imagen, entonces se quita su visibilidad
@@ -141,7 +225,7 @@ namespace Administrador_de_Discos
         {
             frmAltaDisco nuevo_disco = new frmAltaDisco();
             nuevo_disco.ShowDialog();
-            Cargar();
+            Cargar(1);
         }
 
         private void btnModificar_Click(object sender, EventArgs e)
@@ -157,7 +241,7 @@ namespace Administrador_de_Discos
                 //utilizacion de mismo formulario para modificar disco, solo que con constructor de la form sobrecargado
                 frmAltaDisco modif_disco = new frmAltaDisco(seleccionado);
                 modif_disco.ShowDialog();
-                Cargar();
+                Cargar(1);
             }
         }
 
@@ -178,7 +262,7 @@ namespace Administrador_de_Discos
                     {
                         seleccionado = (Disco)dgvDiscos.CurrentRow.DataBoundItem;
                         business.Eliminar_Disco(seleccionado.Id);
-                        Cargar();
+                        Cargar(1);
                     }
                 }
             }
@@ -204,7 +288,7 @@ namespace Administrador_de_Discos
                     {
                         seleccionado = (Disco)dgvDiscos.CurrentRow.DataBoundItem;
                         business.Desactivar_Disco(seleccionado.Id);
-                        Cargar();
+                        Cargar(1);
                     }
                 }
           
@@ -344,14 +428,14 @@ namespace Administrador_de_Discos
         {
             frmNuevoGenero nuevo_genero = new frmNuevoGenero();
             nuevo_genero.ShowDialog();
-            Cargar();
+            Cargar(2);
         }
 
         private void btnNuevoFormato_Click(object sender, EventArgs e)
         {
             frmNuevoFormato nuevo_formato = new frmNuevoFormato();
             nuevo_formato.ShowDialog();
-            Cargar();
+            Cargar(3);
         }
 
         private void btnModificarGenero_Click(object sender, EventArgs e)
@@ -359,7 +443,7 @@ namespace Administrador_de_Discos
             frmNuevoGenero modif_genero = new frmNuevoGenero();
             modif_genero.Text = "Modificar Genero";
             modif_genero.ShowDialog();
-            Cargar();
+            Cargar(2);
         }
 
         private void btnModificarFormato_Click(object sender, EventArgs e)
@@ -367,7 +451,25 @@ namespace Administrador_de_Discos
             frmNuevoFormato modif_formato = new frmNuevoFormato();
             modif_formato.Text = "Modificar Formato";
             modif_formato.ShowDialog();
-            Cargar();
+            Cargar(3);
         }
+
+        //sirve para filtrar la vista. Se puede filtrar por: Discos, Genero, Formato
+        private void cbxVista_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            switch(cbxVista.SelectedItem.ToString())
+            {
+                case "Disco": //se refrescar vista con registros Discos completos
+                    Cargar(1);
+                    break;
+                case "Genero": //se refresca vista con registro de Generos musicales
+                    Cargar(2);
+                    break;
+                case "Formato": //se refresca vista con registro de Formatos musicales
+                    Cargar(3);
+                    break;
+            }
+        }
+
     }
 }

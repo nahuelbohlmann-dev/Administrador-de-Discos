@@ -48,16 +48,22 @@
             this.nudFiltroMes = new System.Windows.Forms.NumericUpDown();
             this.btnNuevoFormato = new System.Windows.Forms.Button();
             this.gbGenero = new System.Windows.Forms.GroupBox();
-            this.btnNuevoGenero = new System.Windows.Forms.Button();
             this.btnModificarGenero = new System.Windows.Forms.Button();
+            this.btnNuevoGenero = new System.Windows.Forms.Button();
             this.gbFormato = new System.Windows.Forms.GroupBox();
             this.btnModificarFormato = new System.Windows.Forms.Button();
+            this.lblVista = new System.Windows.Forms.Label();
+            this.cbxVista = new System.Windows.Forms.ComboBox();
+            this.dgvGenero = new System.Windows.Forms.DataGridView();
+            this.dgvFormato = new System.Windows.Forms.DataGridView();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDiscos)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbDisco)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudFiltroAnio)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudFiltroMes)).BeginInit();
             this.gbGenero.SuspendLayout();
             this.gbFormato.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvGenero)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvFormato)).BeginInit();
             this.SuspendLayout();
             // 
             // dgvDiscos
@@ -126,7 +132,7 @@
             // lblFiltroRapido
             // 
             this.lblFiltroRapido.AutoSize = true;
-            this.lblFiltroRapido.Location = new System.Drawing.Point(43, 52);
+            this.lblFiltroRapido.Location = new System.Drawing.Point(260, 56);
             this.lblFiltroRapido.Name = "lblFiltroRapido";
             this.lblFiltroRapido.Size = new System.Drawing.Size(69, 32);
             this.lblFiltroRapido.TabIndex = 6;
@@ -134,7 +140,7 @@
             // 
             // txtFiltroRapido
             // 
-            this.txtFiltroRapido.Location = new System.Drawing.Point(118, 62);
+            this.txtFiltroRapido.Location = new System.Drawing.Point(334, 63);
             this.txtFiltroRapido.Name = "txtFiltroRapido";
             this.txtFiltroRapido.Size = new System.Drawing.Size(269, 22);
             this.txtFiltroRapido.TabIndex = 7;
@@ -277,16 +283,6 @@
             this.gbGenero.TabStop = false;
             this.gbGenero.Text = "Genero";
             // 
-            // btnNuevoGenero
-            // 
-            this.btnNuevoGenero.Location = new System.Drawing.Point(6, 21);
-            this.btnNuevoGenero.Name = "btnNuevoGenero";
-            this.btnNuevoGenero.Size = new System.Drawing.Size(88, 33);
-            this.btnNuevoGenero.TabIndex = 18;
-            this.btnNuevoGenero.Text = "Nuevo";
-            this.btnNuevoGenero.UseVisualStyleBackColor = true;
-            this.btnNuevoGenero.Click += new System.EventHandler(this.btnNuevoGenero_Click);
-            // 
             // btnModificarGenero
             // 
             this.btnModificarGenero.Location = new System.Drawing.Point(106, 21);
@@ -296,6 +292,16 @@
             this.btnModificarGenero.Text = "Modificar";
             this.btnModificarGenero.UseVisualStyleBackColor = true;
             this.btnModificarGenero.Click += new System.EventHandler(this.btnModificarGenero_Click);
+            // 
+            // btnNuevoGenero
+            // 
+            this.btnNuevoGenero.Location = new System.Drawing.Point(6, 21);
+            this.btnNuevoGenero.Name = "btnNuevoGenero";
+            this.btnNuevoGenero.Size = new System.Drawing.Size(88, 33);
+            this.btnNuevoGenero.TabIndex = 18;
+            this.btnNuevoGenero.Text = "Nuevo";
+            this.btnNuevoGenero.UseVisualStyleBackColor = true;
+            this.btnNuevoGenero.Click += new System.EventHandler(this.btnNuevoGenero_Click);
             // 
             // gbFormato
             // 
@@ -318,11 +324,62 @@
             this.btnModificarFormato.UseVisualStyleBackColor = true;
             this.btnModificarFormato.Click += new System.EventHandler(this.btnModificarFormato_Click);
             // 
+            // lblVista
+            // 
+            this.lblVista.AutoSize = true;
+            this.lblVista.Location = new System.Drawing.Point(13, 66);
+            this.lblVista.Name = "lblVista";
+            this.lblVista.Size = new System.Drawing.Size(37, 16);
+            this.lblVista.TabIndex = 22;
+            this.lblVista.Text = "Vista";
+            // 
+            // cbxVista
+            // 
+            this.cbxVista.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbxVista.FormattingEnabled = true;
+            this.cbxVista.Location = new System.Drawing.Point(57, 63);
+            this.cbxVista.Name = "cbxVista";
+            this.cbxVista.Size = new System.Drawing.Size(197, 24);
+            this.cbxVista.TabIndex = 23;
+            this.cbxVista.SelectedIndexChanged += new System.EventHandler(this.cbxVista_SelectedIndexChanged);
+            // 
+            // dgvGenero
+            // 
+            this.dgvGenero.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvGenero.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically;
+            this.dgvGenero.Location = new System.Drawing.Point(24, 93);
+            this.dgvGenero.MultiSelect = false;
+            this.dgvGenero.Name = "dgvGenero";
+            this.dgvGenero.RowHeadersWidth = 51;
+            this.dgvGenero.RowTemplate.Height = 24;
+            this.dgvGenero.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvGenero.Size = new System.Drawing.Size(779, 326);
+            this.dgvGenero.TabIndex = 24;
+            this.dgvGenero.SelectionChanged += new System.EventHandler(this.dgvGenero_SelectionChanged);
+            // 
+            // dgvFormato
+            // 
+            this.dgvFormato.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvFormato.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically;
+            this.dgvFormato.Location = new System.Drawing.Point(24, 93);
+            this.dgvFormato.MultiSelect = false;
+            this.dgvFormato.Name = "dgvFormato";
+            this.dgvFormato.RowHeadersWidth = 51;
+            this.dgvFormato.RowTemplate.Height = 24;
+            this.dgvFormato.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvFormato.Size = new System.Drawing.Size(779, 326);
+            this.dgvFormato.TabIndex = 25;
+            this.dgvFormato.SelectionChanged += new System.EventHandler(this.dgvFormato_SelectionChanged);
+            // 
             // FrmDiscos
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1114, 616);
+            this.Controls.Add(this.dgvFormato);
+            this.Controls.Add(this.dgvGenero);
+            this.Controls.Add(this.cbxVista);
+            this.Controls.Add(this.lblVista);
             this.Controls.Add(this.gbFormato);
             this.Controls.Add(this.gbGenero);
             this.Controls.Add(this.nudFiltroMes);
@@ -353,6 +410,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.nudFiltroMes)).EndInit();
             this.gbGenero.ResumeLayout(false);
             this.gbFormato.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvGenero)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvFormato)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -384,6 +443,10 @@
         private System.Windows.Forms.Button btnNuevoGenero;
         private System.Windows.Forms.GroupBox gbFormato;
         private System.Windows.Forms.Button btnModificarFormato;
+        private System.Windows.Forms.Label lblVista;
+        private System.Windows.Forms.ComboBox cbxVista;
+        private System.Windows.Forms.DataGridView dgvGenero;
+        private System.Windows.Forms.DataGridView dgvFormato;
     }
 }
 
